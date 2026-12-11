@@ -36,7 +36,7 @@
 
 <div id="overlay" class="overlay" role="dialog" aria-modal="true">
   <div>
-    <a href="" id="report-close" class="i18n_report_close overlay-close" role="button"></a>
+    <button id="report-close" class="i18n_report_close overlay-close" aria-label="i18n_report_close"></button>
     <h1 class="i18n_report_broken_site overlay-title"></h1>
   </div>
   <div id="report-youtube-message-container" style="display:none">
@@ -55,7 +55,7 @@
 
 <div id="share-overlay" class="overlay" role="dialog" aria-modal="true">
   <div>
-    <a href="" id="share-close" class="i18n_report_close overlay-close" role="button"></a>
+    <button id="share-close" class="i18n_report_close overlay-close" aria-label="i18n_report_close"></button>
     <h1 class="i18n_share_title overlay-title"></h1>
   </div>
   <textarea id="share-output" spellcheck="false"></textarea>
@@ -64,12 +64,10 @@
 
 <div id="popup-content">
 
-  <div id="instruction-outer">
-  </div>
-  <div id="instruction" role="dialog" aria-modal="true">
-    <a href="" id="fittslaw" role="button" aria-label="i18n_report_close">
+  <dialog id="instruction" closedby="none">
+    <button id="fittslaw" aria-label="i18n_report_close">
       <img src="../icons/close.svg" alt="">
-    </a>
+    </button>
 
     <div id="instruction-text">
       <div class="flex-wrapper">
@@ -79,7 +77,7 @@
           <div class="i18n_intro_text2" style="margin-top:0.5em"></div>
         </div>
       </div>
-      <button id="intro-reminder-btn" class="i18n_first_run_text pbButton cta-button"></button>
+      <button id="intro-reminder-btn" class="i18n_first_run_text pbButton cta-button" autofocus></button>
     </div>
 
     <div id="error-text" style="display:none">
@@ -89,19 +87,7 @@
       </div>
       <div style="color:#cc0000" id="error-message"></div>
     </div>
-
-    <div id="learning-prompt-div" style="display:none">
-      <div class="flex-wrapper">
-        <img class="instruction-logo" src="/icons/badger-48.png" srcset="/icons/badger-128.png 2x" width="48" alt="">
-        <div>
-          <div class="i18n_learning_prompt_text1"></div>
-          <div class="i18n_learning_prompt_text2" style="margin-top:0.5em"></div>
-        </div>
-      </div>
-      <button id="learning-prompt-btn" class="i18n_learning_prompt_button pbButton cta-button"></button>
-    </div>
-
-  </div><!-- end of div#instruction -->
+  </dialog><!-- end of dialog#instruction -->
 
 <div id="privacy-badger-header">
 

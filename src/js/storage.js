@@ -18,6 +18,7 @@
 /* globals badger:false */
 
 import { getBaseDomain } from "../lib/basedomain.js";
+import { subscribeContentScriptsToStorageUpdates } from "../lib/scripting/subscribers.js";
 
 import { log } from "./bootstrap.js";
 import constants from "./constants.js";
@@ -181,6 +182,7 @@ function BadgerPen(callback = function () {}) {
     }
 
     badger.initSettings();
+    subscribeContentScriptsToStorageUpdates();
 
     if (!chrome.storage.managed) {
       setTimeout(function () {
@@ -937,8 +939,15 @@ BadgerStorage.prototype = {
     }
 
     // don't notify when there is no change
-    if (val === self.getItem(key)) {
-      return;
+    let prev_val = self.getItem(key);
+    if (utils.isObject(val) && utils.isObject(prev_val)) {
+      if (JSON.stringify(val) == JSON.stringify(prev_val)) {
+        return;
+      }
+    } else {
+      if (val === prev_val) {
+        return;
+      }
     }
 
     // exact match subscribers

@@ -255,14 +255,14 @@ p {
 }
 
 a {
-  line-height:inherit;
-  color:#F06A0A;
+  line-height: inherit;
+  color: #000;
   font-weight: bold;
-  text-decoration:none;
-  cursor:pointer;
+  text-decoration: underline;
+  cursor: pointer;
 }
-a:hover,a:focus {
-  color:#000;
+a:hover, a:focus {
+  color: #F06A0A;
 }
 a img {
   border:0;
@@ -336,10 +336,11 @@ ul ul,ol ul,ul ol,ol ol {
 }
 
 .button.large {
-  font-size:1rem;
-  padding:0.8rem 2rem;
-  margin-top:1rem;
-  text-transform:uppercase;
+    font-size: 1.2rem;
+    padding: 0.8rem 2rem;
+    margin-top: 1rem;
+    text-decoration: none;
+    text-transform: uppercase;
 }
 
 .top-bar {
@@ -360,7 +361,6 @@ ul ul,ol ul,ul ol,ol ol {
 }
 .top-bar a {
     color: #ddd;
-    text-decoration: underline;
 }
 .top-bar a:hover {
     color: #f06a0a;
@@ -675,8 +675,8 @@ body {
 }
 
 #toolbar-icon {
-  max-width: 550px;
-  width: 90%;
+  max-width: min(550px, 90vw);
+  max-height: 450px;
 }
 [id*="pb-features-"] img {
   max-width: 400px;
@@ -778,10 +778,10 @@ body {
 }
 
 #pb-privacy-policy, #pb-privacy-policy a {
-  color:#707070;
   font-family:"OpenSans-Light",sans-serif;
   font-size:0.9rem;
   text-align:center;
+  font-weight: unset;
 }
 
 #pb-donate-help {
@@ -798,12 +798,12 @@ body {
     color-scheme: dark;
   }
 
-  body, #pb-privacy-policy {
+  body {
     background-color: #222;
     color: #ddd;
   }
 
-  a:hover, a:focus {
+  a {
     color: #ddd;
   }
 

@@ -4,8 +4,8 @@
         "description": "The name of this extension."
     },
     "description": {
-        "message": "Автоматично вчиться блокувати приховані трекери. Створено провідною некомерційною організацією EFF, щоб зупинити стеження за вами.",
-        "description": "Extension description used by browsers and extension store websites. LIMITED TO 132 CHARACTERS. See also 'intro_welcome', 'share_base_message' and 'intro_learns_paragraph' messages."
+        "message": "Захистіть свою приватність в інтернеті. Створено некомерційною організацією EFF, що фінансується завдяки підтримці учасників.",
+        "description": "Extension description used by browsers and extension store websites. LIMITED TO 132 CHARACTERS."
     },
     "canvas_fingerprinting": {
         "message": "зчитування цифрового відбитка через canvas (canvas fingerprinting)",
@@ -60,7 +60,7 @@
         "description": "A link in the popup footer shown sometimes instead of 'Donate to EFF'."
     },
     "popup_sweatshirt_promo": {
-        "message": "Підтримайте нас, придбавши новий світшот Privacy Badger!",
+        "message": "Підтримайте нас, придбавши світшот Privacy Badger!",
         "description": "A link in the popup footer shown sometimes instead of 'Donate to EFF'."
     },
     "popup_effector_signup": {
@@ -263,9 +263,13 @@
         "message": "Розповісти друзям",
         "description": "Title of the Share overlay in the popup; also subheader above social sharing buttons on the intro page"
     },
+    "share_base_message": {
+        "message": "Privacy Badger (privacybadger.org) — це безкоштовне розширення для браузера, розроблене провідною некомерційною організацією EFF, що захищає цифрові права, щоб перешкоджати компаніям стежити за вами в інтернеті.",
+        "description": "The base message that is always included in the share message"
+    },
     "share_tracker_header": {
         "message": "Privacy Badger заблокував $COUNT$ потенційних трекерів на $DOMAIN$:",
-        "description": "Header above the list of tracking domains in the share message.",
+        "description": "Header above the list of tracking domains in the share message",
         "placeholders": {
             "count": {
                 "content": "$1",
@@ -277,10 +281,6 @@
             }
         }
     },
-    "share_base_message": {
-        "message": "Privacy Badger (privacybadger.org) — це браузерне розширення, яке автоматично вчиться блокувати приховані трекери. Створене Electronic Frontier Foundation, некомерційною організацією, яка бореться за ваші права в інтернеті.",
-        "description": "The base message that is always included in the share message."
-    },
     "copy_button_initial": {
         "message": "Копіювати в буфер обміну",
         "description": "Initial text of the copy button on the share overlay."
@@ -290,11 +290,11 @@
         "description": "On-click text of the copy button on the share overlay."
     },
     "popup_info_firstparty_protections": {
-        "message": "Увімкнено захист від відстеження через посилання",
+        "message": "Увімкнено захист від стеження через посилання",
         "description": "Clickable status header text in the popup. Shown when Privacy Badger's link tracking protection is active (for example, on facebook.com)."
     },
     "popup_info_firstparty_description": {
-        "message": "Деякі сайти $LINK_START$використовують відстеження посилань, щоб стежити за вами$LINK_END$, щойно ви натискаєте на посилання, щоб залишити сайт. Privacy Badger видаляє стеження з таких посилань на цьому сайті.",
+        "message": "Деякі вебсайти $LINK_START$використовують відстеження посилань$LINK_END$, щоб стежити за вами щоразу, коли ви натискаєте посилання для переходу з сайту. Privacy Badger видаляє елементи відстеження з таких посилань на цьому вебсайті.",
         "description": "Text revealed by clicking on the link tracking protection header in the popup",
         "placeholders": {
             "link_start": {
@@ -323,15 +323,15 @@
         }
     },
     "safari_popup_permissions_header": {
-        "message": "Additional permissions required to block trackers on all websites",
+        "message": "Додаткові дозволи, необхідні для блокування трекерів на всіх вебсайтах",
         "description": "Shown in the popup and intro page on Safari before being granted permissions to run on all websites"
     },
     "safari_popup_permissions_button": {
-        "message": "Завжди дозволяти на кожному вебсайті...",
+        "message": "Завжди дозволяти на кожному вебсайті…",
         "description": "This translation must match button text in Safari settings. Select the Extensions tab, then select Privacy Badger. This button is shown next to 'Edit Websites...' if Privacy Badger hasn't been granted permissions yet."
     },
     "safari_popup_permissions_instructions": {
-        "message": "Click the button below to open Safari settings, then click $START_BOLD_TAG$\"$ALWAYS_ALLOW$\"$END_BOLD_TAG$",
+        "message": "Натисніть кнопку нижче, щоб відкрити налаштування Safari, а потім натисніть $START_BOLD_TAG$«$ALWAYS_ALLOW$»$END_BOLD_TAG$",
         "description": "Shown in the popup on Safari before being granted permissions for all websites",
         "placeholders": {
             "start_bold_tag": {
@@ -347,16 +347,20 @@
         }
     },
     "safari_popup_settings_button": {
-        "message": "Open Safari settings",
-        "description": "Shown in popup and intro page on Safari (as well as Privacy Badger's macOS app)"
+        "message": "Відкрити налаштування Safari",
+        "description": "Button shown in popup and intro page on Safari (as well as Privacy Badger's macOS app)"
     },
     "safari_popup_permissions_privacy_policy": {
-        "message": "Privacy Badger will never collect or share data about your browsing",
+        "message": "Privacy Badger ніколи не збиратиме та не передаватиме дані про ваш вебперегляд",
         "description": "Shown in the popup on Safari before being granted permissions for all websites"
     },
     "firstRun_title": {
         "message": "Дякуємо за встановлення Privacy Badger!",
         "description": "Title of intro page"
+    },
+    "intro_logo_alt_text": {
+        "message": "Логотип EFF",
+        "description": "Alt text for EFF logo on the intro page"
     },
     "intro_eff_header": {
         "message": "Інструмент для захисту конфіденційності від некомерційної організації $START_HTML$EFF$END_HTML$",
@@ -405,11 +409,11 @@
         "description": "Intro page button to play the pinning instructions animation"
     },
     "safari_intro_settings_instructions": {
-        "message": "Click the button below to open Safari settings",
+        "message": "Натисніть кнопку нижче, щоб відкрити налаштування Safari",
         "description": "Intro page instruction on Safari before being granted permissions for all websites"
     },
     "safari_intro_permissions_instructions": {
-        "message": "Click $START_SPAN_TAG$\"$ALWAYS_ALLOW$\"$END_SPAN_TAG$",
+        "message": "Натисніть $START_SPAN_TAG$«$ALWAYS_ALLOW$»$END_SPAN_TAG$",
         "description": "Instruction on intro page on Safari and macOS app that opens after installation",
         "placeholders": {
             "start_span_tag": {
@@ -460,7 +464,7 @@
     },
     "intro_welcome": {
         "message": "Privacy Badger автоматично вчиться блокувати приховані трекери. Знайдіть хвилинку, щоб дізнатися, як саме.",
-        "description": "Intro page welcome paragraph."
+        "description": "Intro page welcome paragraph"
     },
     "intro_beyond_ads": {
         "message": "Ловить підступні трекери",
@@ -568,6 +572,10 @@
         "message": "Загальні налаштування",
         "description": "This is an options page tab heading."
     },
+    "options_safari_icon_style_checkbox": {
+        "message": "Використовувати значок панелі інструментів у стилі Safari",
+        "description": "Checkbox label in general settings on Safari"
+    },
     "show_counter_checkbox": {
         "message": "Показувати кількість трекерів",
         "description": "Checkbox label in general settings."
@@ -593,7 +601,7 @@
         "description": "Checkbox label in general settings."
     },
     "options_disable_google_nav_error_service": {
-        "message": "Вимкнути надсилання веб-адрес, які ви відвідуєте, до Google. Це вимикає пропозиції схожих сторінок, коли сторінку не знайдено.",
+        "message": "Вимкнути надсилання вебадрес, які ви відвідуєте, до Google. Це вимикає пропозиції схожих сторінок, коли сторінку не знайдено.",
         "description": "(Chrome only) Checkbox label in general settings."
     },
     "options_disable_floc": {
@@ -621,7 +629,7 @@
         "description": "Checkbox label in general settings."
     },
     "options_incognito_warning": {
-        "message": "Увімкнення навчання в Приватних вікнах чи режимі Інкогніто може залишити сліди вашої приватної історії переглядів на комп’ютері. За замовчуванням Privacy Badger блокуватиме вже відомі трекери в цих режимах, але не вивчатиме нові. Можливо, ви захочете увімкнути цю опцію, якщо більшість часу переглядаєте веб-сторінки в Приватному вікні чи режимі Інкогніто.",
+        "message": "Увімкнення навчання в Приватних вікнах чи режимі Інкогніто може залишити сліди вашої приватної історії переглядів на комп’ютері. За замовчуванням Privacy Badger блокуватиме вже відомі трекери в цих режимах, але не вивчатиме нові. Можливо, ви захочете увімкнути цю опцію, якщо більшість часу переглядаєте вебсторінки в Приватному вікні чи режимі Інкогніто.",
         "description": "Tooltip in general settings."
     },
     "options_widget_replacement_tab": {
@@ -744,9 +752,19 @@
             }
         }
     },
+    "options_domain_remove": {
+        "message": "Видалити $DOMAIN$",
+        "description": "Alt text for the remove domain icon in the list of tracking domains on the options page",
+        "placeholders": {
+            "domain": {
+                "content": "$1",
+                "example": "example.com"
+            }
+        }
+    },
     "options_remove_origin_confirm": {
         "message": "Ви впевнені, що хочете видалити цей домен із Privacy Badger?",
-        "description": "Confirmation shown when you click to remove a domain from Privacy Badger's tracking domains list on the options page."
+        "description": "Confirmation shown when you click to remove a domain the list of tracking domains on the options page"
     },
     "data_settings": {
         "message": "Керування даними",
@@ -856,22 +874,6 @@
         "message": "Дізнайтеся, як Privacy Badger захищає вашу приватність",
         "description": "Part of a reminder to visit the intro page. Shown in popup until the user clicks on the reminder link or browses through the intro page."
     },
-    "learning_prompt_text1": {
-        "message": "Privacy Badger більше не вчитиметься з вашого перегляду за замовчуванням.",
-        "description": "First part of a prompt to visit the blog."
-    },
-    "learning_prompt_text2": {
-        "message": "Натисніть нижче, щоб дізнатися більше.",
-        "description": "Second part of a prompt to visit the blog."
-    },
-    "learning_prompt_button": {
-        "message": "Дізнатися, як змінюється Privacy Badger",
-        "description": "Button text, part of a prompt to visit the blog."
-    },
-    "deprecated_setting": {
-        "message": "Цей параметр застарів і буде видалений у майбутньому оновленні Privacy Badger:",
-        "description": "Followed by the label of the deprecated setting (for example: 'Prevent WebRTC...')"
-    },
     "learn_more_link": {
         "message": "Відвідайте $LINK$, щоб дізнатися більше.",
         "description": "Reusable 'learn more link' message",
@@ -882,9 +884,9 @@
             }
         }
     },
-    "acknowledgement_action": {
-        "message": "Зрозуміло",
-        "description": "Acknowledgement button text"
+    "learn_more": {
+        "message": "Докладніше",
+        "description": "Reusable 'learn more' message used as alt text for help icons, etc."
     },
     "social_tooltip_pb_has_replaced": {
         "message": "Privacy Badger замінив цю кнопку $BUTTON$",
@@ -923,7 +925,7 @@
         "description": "Button in the placeholder shown in place of certain third-party (video, audio, commenting) widgets. Clicking this button will always allow the widget to load on this particular site."
     },
     "safari_app_instructions_intro": {
-        "message": "Privacy Badger automatically protects you from trackers. $START_SPAN_TAG$Open Safari settings$END_SPAN_TAG$ to turn it on:",
+        "message": "Privacy Badger автоматично захищає вас від трекерів. $START_SPAN_TAG$Відкрийте налаштування Safari$END_SPAN_TAG$, щоб увімкнути його:",
         "description": "Instructions on macOS app for Safari that opens after installation",
         "placeholders": {
             "start_span_tag": {
@@ -935,7 +937,7 @@
         }
     },
     "safari_app_checkbox_instructions": {
-        "message": "$START_SPAN_TAG$Check the box$END_SPAN_TAG$ next to Privacy Badger",
+        "message": "$START_SPAN_TAG$Поставте прапорець$END_SPAN_TAG$ поруч із Privacy Badger",
         "description": "Instructions on macOS app for Safari that opens after installation",
         "placeholders": {
             "start_span_tag": {

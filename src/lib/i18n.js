@@ -22,7 +22,7 @@ const LOCALE = chrome.i18n.getMessage('@@ui_locale').replace('-', '_'),
   ON_POPUP = (document.location.pathname == "/skin/popup.html");
 
 function localizeFaqLink() {
-  const LOCALIZED_HOMEPAGE_LOCALES = ['de', 'es', 'fr', 'ru', 'sv', 'zh_CN'];
+  const LOCALIZED_HOMEPAGE_LOCALES = ['de', 'es', 'fr', 'ru', 'sv', 'tr', 'zh_CN'];
   if (ON_POPUP && LOCALIZED_HOMEPAGE_LOCALES.includes(LOCALE)) {
     // update FAQ link to point to localized version
     $('#help').prop('href', `https://privacybadger.org/${LOCALE.replace('_', '-').toLowerCase()}/#faq`);
@@ -103,6 +103,11 @@ function setTextDirection() {
       marginLeft: '8px'
     });
   } else if (document.location.pathname == "/skin/firstRun.html") {
+    $('#pinning-instructions-animation').attr('src', "images/rtl-pinning-animation.gif");
+    $('#disable-button-graphic').attr('src', "images/rtl-disable-button.png");
+    $('#pinning-instructions-1').attr('src', "images/rtl-pinning-instructions-1.png");
+    $('#pinning-instructions-2').attr('src', "images/rtl-pinning-instructions-2.png");
+    $('#popup-collapsed-screenshot').attr('src', "images/rtl-popup-collapsed-screenshot.png");
     $('#eff-logo').css({
       left: 'unset',
       right: '1rem'
@@ -111,7 +116,6 @@ function setTextDirection() {
       marginRight: 'unset',
       marginLeft: '5px',
     });
-    $('#toolbar-icon').css("transform", "scaleX(-1)");
   }
 }
 
@@ -127,8 +131,10 @@ function loadI18nStrings() {
       prop = ("innerHTML" in el ? "innerHTML" : "textContent");
 
     // get chrome.i18n placeholders, if any
-    let placeholders = el.dataset.i18n_contents_placeholders;
-    placeholders = (placeholders ? placeholders.split("@@") : []);
+    let placeholders = [];
+    if (el.dataset.i18n_contents_placeholders) {
+      placeholders = el.dataset.i18n_contents_placeholders.split("@@");
+    }
 
     // placeholders could themselves be i18n locale strings
     placeholders = placeholders.map(ph => {
@@ -154,8 +160,7 @@ function loadI18nStrings() {
   // get all the elements that contain one or more of these attributes
   els = document.querySelectorAll(
     // for example: "[placeholder^='i18n_'], [title^='i18n_']"
-    "[" + ATTRS.join("^='i18n_'], [") + "^='i18n_']"
-  );
+    "[" + ATTRS.join("^='i18n_'], [") + "^='i18n_']");
 
   // for each element
   for (let el of els) {
@@ -164,20 +169,20 @@ function loadI18nStrings() {
       // get the translation message key
       let key = el.getAttribute(attr_type);
 
-      // attribute exists
-      if (key) {
-        // remove the i18n_ prefix
-        key = key.startsWith("i18n_") && key.slice(5);
-      }
-
-      if (!key) {
+      // if attribute exists and starts with expected prefix then
+      if (!key || !key.startsWith("i18n_")) {
         continue;
       }
 
-      // get chrome.i18n placeholders, if any
+      // remove the i18n_ prefix
+      key = key.slice(5);
+
+      // and get chrome.i18n placeholders, if any
       // TODO multiple attributes are not supported
-      let placeholders = el.dataset.i18n_attribute_placeholders;
-      placeholders = (placeholders ? placeholders.split("@@") : []);
+      let placeholders = [];
+      if (el.dataset.i18n_attribute_placeholders) {
+        placeholders = el.dataset.i18n_attribute_placeholders.split("@@");
+      }
 
       // update the attribute with the result of a translation lookup by KEY
       el.setAttribute(attr_type, chrome.i18n.getMessage(key, placeholders));

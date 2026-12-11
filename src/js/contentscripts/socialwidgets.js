@@ -311,50 +311,14 @@ function restoreWidget(widget) {
         // Any script reinserted here is a script that would have
         // run on the page anyway, had Privacy Badger not blocked it.
         // This should not fall under remote code review considerations.
-        reloadScripts(data.scriptSelectors);
+        chrome.runtime.sendMessage({
+          type: "reloadWidgetScripts",
+          selectors: data.scriptSelectors
+        });
       }
     });
     WIDGET_ELS[name] = [];
   });
-}
-
-/**
- * Find and replace script elements with their copies to trigger re-running.
- *
- * This is code for re-activating a previously blocked third-party widget
- * (such as Google reCAPTCHA or Disqus comments).
- *
- * The scripts being run are third-party widget scripts that Privacy Badger
- * previously blocked and the user chose to activate.
- *
- * For example:
- *
- * 1. The user visits a page with comments powered by Disqus.
- * 2. Privacy Badger blocks the Disqus script and inserts a placeholder
- * where the Disqus widget would have appeared.
- * 3. If the user chooses to click "Allow" in the placeholder, Privacy Badger
- * removes the placeholder and reinserts the Disqus script.
- *
- * Any script reinserted here is a script that would have
- * run on the page anyway, had Privacy Badger not blocked it.
- */
-function reloadScripts(selectors) {
-  let scripts = document.querySelectorAll(selectors.join(','));
-
-  for (let scriptEl of scripts) {
-    // reinsert script elements only
-    if (!scriptEl.nodeName || scriptEl.nodeName.toLowerCase() != 'script') {
-      continue;
-    }
-
-    let replacement = document.createElement("script");
-    for (let attr of scriptEl.attributes) {
-      replacement.setAttribute(attr.nodeName, attr.value);
-    }
-    scriptEl.parentNode.replaceChild(replacement, scriptEl);
-    // reinsert one script and quit
-    break;
-  }
 }
 
 /**
@@ -499,7 +463,19 @@ function createReplacementWidget(widget, elToReplace) {
     // use the frame URL for framed widgets
     if (elToReplace.src) {
       widget_url = elToReplace.src;
-      if (widget_url.startsWith("https://embed.bsky.app/embed/")) {
+      if (widget.name == "YouTube") {
+        let yuri = (new URL(widget_url)),
+          ypath = yuri.pathname.slice(1).split("/");
+        if (ypath.length == 2 && ypath[0] == "embed" &&
+            ypath[1].length == 11) {
+          if (ypath[1] == "videoseries" || ypath[1] == "live_stream") {
+            widget_url = null;
+          } else {
+            let ysearch = (yuri.search ? "&" + yuri.search.slice(1) : "");
+            widget_url = "https://www.youtube.com/watch?v=" + ypath[1] + ysearch;
+          }
+        }
+      } else if (widget_url.startsWith("https://embed.bsky.app/embed/")) {
         // Bluesky
         let buri = (new URL(widget_url)).pathname.split("/");
         if (buri[2] && buri[2].startsWith("did:") && buri[4]) {
@@ -855,11 +831,10 @@ function replaceIndividualButton(widget) {
  * @param {Function} callback the callback function
  */
 function unblockTracker(name, callback) {
-  let request = {
+  chrome.runtime.sendMessage({
     type: "unblockWidget",
     widgetName: name
-  };
-  chrome.runtime.sendMessage(request, callback);
+  }, callback);
 }
 
 // END FUNCTION DEFINITIONS ///////////////////////////////////////////////////

@@ -4,8 +4,8 @@
         "description": "The name of this extension."
     },
     "description": {
-        "message": "A bloquear rastreadores ocultos. Criado pela EFF, uma organização sem fins lucrativos, para impedir que as empresas o espiem.",
-        "description": "Extension description used by browsers and extension store websites. LIMITED TO 132 CHARACTERS. See also 'intro_welcome', 'share_base_message' and 'intro_learns_paragraph' messages."
+        "message": "Stop companies from spying on you online. Made by member-supported digital rights nonprofit EFF.",
+        "description": "Extension description used by browsers and extension store websites. LIMITED TO 132 CHARACTERS."
     },
     "canvas_fingerprinting": {
         "message": "impressão digital canvas",
@@ -60,11 +60,11 @@
         "description": "A link in the popup footer shown sometimes instead of 'Donate to EFF'."
     },
     "popup_sweatshirt_promo": {
-        "message": "Show your support with a new Privacy Badger sweatshirt!",
+        "message": "Mostre o seu apoio com uma camisola do Privacy Badger!",
         "description": "A link in the popup footer shown sometimes instead of 'Donate to EFF'."
     },
     "popup_effector_signup": {
-        "message": "Get the latest privacy news from EFF",
+        "message": "Fique a par das últimas notícias sobre privacidade da EFF",
         "description": "A link in the popup footer shown sometimes instead of 'Donate to EFF'."
     },
     "version": {
@@ -204,7 +204,7 @@
         "description": "Tooltip for a warning icon that appears when move a domain slider to 'red' (block) for a domain that was automatically set to 'yellow' (block cookies)."
     },
     "google_signin_tooltip": {
-        "message": "Para permitir o início de sessão em sites com a sua conta Google, desloque este controlo deslizante para a direita e volte a carregar a página",
+        "message": "Para permitir o início de sessão em websites com a sua conta Google, desloque este controlo deslizante para a direita e volte a carregar a página",
         "description": "Tooltip for a notification icon that appears next to the slider for accounts.google.com when it is blocked by default."
     },
     "feed_the_badger_title": {
@@ -263,9 +263,13 @@
         "message": "Diga aos seus amigos",
         "description": "Title of the Share overlay in the popup; also subheader above social sharing buttons on the intro page"
     },
+    "share_base_message": {
+        "message": "Privacy Badger (privacybadger.org) is a free browser extension made by the leading digital rights nonprofit EFF to stop companies from spying on you online.",
+        "description": "The base message that is always included in the share message"
+    },
     "share_tracker_header": {
         "message": "O Privacy Badger bloqueou $COUNT$ potenciais rastreadores em $DOMAIN$:",
-        "description": "Header above the list of tracking domains in the share message.",
+        "description": "Header above the list of tracking domains in the share message",
         "placeholders": {
             "count": {
                 "content": "$1",
@@ -276,10 +280,6 @@
                 "example": "example.com"
             }
         }
-    },
-    "share_base_message": {
-        "message": "O Privacy Badger (privacybadger.org) é uma extensão do navegador que aprende automaticamente a bloquear rastreadores ocultos. O Privacy Badger é criado pela Electronic Frontier Foundation, uma organização sem fins lucrativos que luta pelos seus direitos online.",
-        "description": "The base message that is always included in the share message."
     },
     "copy_button_initial": {
         "message": "Copiar para área de transferência",
@@ -323,7 +323,7 @@
         }
     },
     "safari_popup_permissions_header": {
-        "message": "Additional permissions required to block trackers on all websites",
+        "message": "Autorizações adicionais necessárias para bloquear rastreadores em todos os websites",
         "description": "Shown in the popup and intro page on Safari before being granted permissions to run on all websites"
     },
     "safari_popup_permissions_button": {
@@ -331,7 +331,7 @@
         "description": "This translation must match button text in Safari settings. Select the Extensions tab, then select Privacy Badger. This button is shown next to 'Edit Websites...' if Privacy Badger hasn't been granted permissions yet."
     },
     "safari_popup_permissions_instructions": {
-        "message": "Click the button below to open Safari settings, then click $START_BOLD_TAG$\"$ALWAYS_ALLOW$\"$END_BOLD_TAG$",
+        "message": "Clique no botão abaixo para abrir as definições do Safari e, em seguida, clique em $START_BOLD_TAG$\"$ALWAYS_ALLOW$\"$END_BOLD_TAG$",
         "description": "Shown in the popup on Safari before being granted permissions for all websites",
         "placeholders": {
             "start_bold_tag": {
@@ -347,19 +347,23 @@
         }
     },
     "safari_popup_settings_button": {
-        "message": "Open Safari settings",
-        "description": "Shown in popup and intro page on Safari (as well as Privacy Badger's macOS app)"
+        "message": "Abrir as definições do Safari",
+        "description": "Button shown in popup and intro page on Safari (as well as Privacy Badger's macOS app)"
     },
     "safari_popup_permissions_privacy_policy": {
-        "message": "Privacy Badger will never collect or share data about your browsing",
+        "message": "O Privacy Badger nunca irá recolher nem partilhar dados sobre a sua navegação",
         "description": "Shown in the popup on Safari before being granted permissions for all websites"
     },
     "firstRun_title": {
         "message": "Obrigado por instalar o Privacy Badger!",
         "description": "Title of intro page"
     },
+    "intro_logo_alt_text": {
+        "message": "Logótipo da EFF",
+        "description": "Alt text for EFF logo on the intro page"
+    },
     "intro_eff_header": {
-        "message": "A privacy tool by $START_HTML$EFF$END_HTML$, a member-supported nonprofit",
+        "message": "Uma ferramenta de privacidade da $START_HTML$EFF$END_HTML$, uma organização sem fins lucrativos financiada pelos seus membros",
         "description": "Message in the header of intro page",
         "placeholders": {
             "start_html": {
@@ -373,7 +377,7 @@
         }
     },
     "intro_nag_header": {
-        "message": "Almost done!",
+        "message": "Está quase pronto!",
         "description": "Intro page subheading in Chrome (also in macOS app for Safari)"
     },
     "intro_pin_nudge": {
@@ -397,19 +401,19 @@
         "description": "Alt text for pinning instructions image on intro page in Chrome"
     },
     "intro_animation_button_stop": {
-        "message": "Stop animation",
+        "message": "Parar a animação",
         "description": "Intro page button to stop the pinning instructions animation"
     },
     "intro_animation_button_play": {
-        "message": "Play animation",
+        "message": "Reproduzir animação",
         "description": "Intro page button to play the pinning instructions animation"
     },
     "safari_intro_settings_instructions": {
-        "message": "Click the button below to open Safari settings",
+        "message": "Clique no botão abaixo para abrir as definições do Safari",
         "description": "Intro page instruction on Safari before being granted permissions for all websites"
     },
     "safari_intro_permissions_instructions": {
-        "message": "Click $START_SPAN_TAG$\"$ALWAYS_ALLOW$\"$END_SPAN_TAG$",
+        "message": "Clique em $START_SPAN_TAG$\"$ALWAYS_ALLOW$\"$END_SPAN_TAG$",
         "description": "Instruction on intro page on Safari and macOS app that opens after installation",
         "placeholders": {
             "start_span_tag": {
@@ -425,11 +429,11 @@
         }
     },
     "intro_disable_header": {
-        "message": "One tip before you enjoy better browsing",
+        "message": "Uma dica antes de desfrutar de uma melhor navegação",
         "description": "Subheading on intro page for the section explaining the disable button in Firefox"
     },
     "intro_disable_button_context": {
-        "message": "Privacy Badger is all set to protect you from hidden trackers. But blocking trackers sometimes breaks websites.",
+        "message": "O Privacy Badger está pronto para o proteger contra rastreadores ocultos. No entanto, o bloqueio de rastreadores pode, por vezes, impedir o funcionamento de alguns websites.",
         "description": "First paragraph of the disable button section of intro page"
     },
     "intro_disable_button": {
@@ -451,16 +455,16 @@
         }
     },
     "intro_features_header": {
-        "message": "Privacy Badger protects your browsing from trackers.",
+        "message": "O Privacy Badger protege a sua navegação contra rastreadores.",
         "description": "Intro page header introducing Privacy Badger features section"
     },
     "intro_features_subheader": {
-        "message": "Learn how.",
+        "message": "Saiba como.",
         "description": "Intro page subheader introducing Privacy Badger features section"
     },
     "intro_welcome": {
         "message": "O Privacy Badger aprende automaticamente a bloquear rastreadores ocultos. Reserve um minuto para ver como.",
-        "description": "Intro page welcome paragraph."
+        "description": "Intro page welcome paragraph"
     },
     "intro_beyond_ads": {
         "message": "Deteta rastreadores ocultos",
@@ -567,6 +571,10 @@
     "options_general_settings": {
         "message": "Definições gerais",
         "description": "This is an options page tab heading."
+    },
+    "options_safari_icon_style_checkbox": {
+        "message": "Use Safari-style toolbar icon",
+        "description": "Checkbox label in general settings on Safari"
     },
     "show_counter_checkbox": {
         "message": "Mostrar número de rastreadores",
@@ -744,9 +752,19 @@
             }
         }
     },
+    "options_domain_remove": {
+        "message": "Remover $DOMAIN$",
+        "description": "Alt text for the remove domain icon in the list of tracking domains on the options page",
+        "placeholders": {
+            "domain": {
+                "content": "$1",
+                "example": "example.com"
+            }
+        }
+    },
     "options_remove_origin_confirm": {
         "message": "Tem certeza de que deseja remover esse domínio do Privacy Badger?",
-        "description": "Confirmation shown when you click to remove a domain from Privacy Badger's tracking domains list on the options page."
+        "description": "Confirmation shown when you click to remove a domain the list of tracking domains on the options page"
     },
     "data_settings": {
         "message": "Gerir dados",
@@ -856,22 +874,6 @@
         "message": "Saiba como o Privacy Badger protege a sua privacidade",
         "description": "Part of a reminder to visit the intro page. Shown in popup until the user clicks on the reminder link or browses through the intro page."
     },
-    "learning_prompt_text1": {
-        "message": "O Privacy Badger deixará de aprender com a sua navegação, por padrão.",
-        "description": "First part of a prompt to visit the blog."
-    },
-    "learning_prompt_text2": {
-        "message": "Clique abaixo para saber mais.",
-        "description": "Second part of a prompt to visit the blog."
-    },
-    "learning_prompt_button": {
-        "message": "Saiba como o Privacy Badger está a ser alterado",
-        "description": "Button text, part of a prompt to visit the blog."
-    },
-    "deprecated_setting": {
-        "message": "A seguinte configuração foi descontinuada e será removida numa atualização posterior do Privacy Badger:",
-        "description": "Followed by the label of the deprecated setting (for example: 'Prevent WebRTC...')"
-    },
     "learn_more_link": {
         "message": "Visite $LINK$ para saber mais.",
         "description": "Reusable 'learn more link' message",
@@ -882,9 +884,9 @@
             }
         }
     },
-    "acknowledgement_action": {
-        "message": "Compreendo",
-        "description": "Acknowledgement button text"
+    "learn_more": {
+        "message": "Saiba mais",
+        "description": "Reusable 'learn more' message used as alt text for help icons, etc."
     },
     "social_tooltip_pb_has_replaced": {
         "message": "O Privacy Badger substituiu este botão $BUTTON$",
@@ -923,7 +925,7 @@
         "description": "Button in the placeholder shown in place of certain third-party (video, audio, commenting) widgets. Clicking this button will always allow the widget to load on this particular site."
     },
     "safari_app_instructions_intro": {
-        "message": "Privacy Badger automatically protects you from trackers. $START_SPAN_TAG$Open Safari settings$END_SPAN_TAG$ to turn it on:",
+        "message": "O Privacy Badger protege-o automaticamente contra rastreadores. $START_SPAN_TAG$Abra as definições do Safari$END_SPAN_TAG$ para ativá-lo:",
         "description": "Instructions on macOS app for Safari that opens after installation",
         "placeholders": {
             "start_span_tag": {
@@ -935,7 +937,7 @@
         }
     },
     "safari_app_checkbox_instructions": {
-        "message": "$START_SPAN_TAG$Check the box$END_SPAN_TAG$ next to Privacy Badger",
+        "message": "$START_SPAN_TAG$Selecione a caixa$END_SPAN_TAG$ ao lado do Privacy Badger",
         "description": "Instructions on macOS app for Safari that opens after installation",
         "placeholders": {
             "start_span_tag": {

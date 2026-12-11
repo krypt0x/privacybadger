@@ -27,10 +27,10 @@ let exports = {
   USER_COOKIEBLOCK: "user_cookieblock",
 
   // URLs
-  CNAME_DOMAINS_LOCAL_URL: chrome.runtime.getURL('data/cname_domains.json'),
-  PBCONFIG_LOCAL_URL: chrome.runtime.getURL('data/pbconfig.json'),
+  CNAME_DOMAINS_LOCAL_PATH: 'data/cname_domains.json',
+  PBCONFIG_LOCAL_PATH: 'data/pbconfig.json',
   PBCONFIG_REMOTE_URL: "https://www.eff.org/files/pbconfig.json",
-  SEED_DATA_LOCAL_URL: chrome.runtime.getURL('data/seed.json'),
+  SEED_DATA_LOCAL_PATH: 'data/seed.json',
 
   // The number of 1st parties a 3rd party can be seen on
   TRACKING_THRESHOLD: 3,
@@ -45,9 +45,10 @@ let exports = {
 
   REVIEW_LINKS: {
     chrome: "https://chromewebstore.google.com/detail/privacy-badger/pkehgijcmpdhfbdbbnkijodmdjhbjlgp/reviews",
-    firefox: "https://addons.mozilla.org/en-US/firefox/addon/privacy-badger17/",
     edge: "https://microsoftedge.microsoft.com/addons/detail/privacy-badger/mkejgcgkdlddbggjhhflekkondicpnop",
+    firefox: "https://addons.mozilla.org/en-US/firefox/addon/privacy-badger17/",
     opera: "https://addons.opera.com/en/extensions/details/privacy-badger/",
+    safari: "https://apps.apple.com/app/privacy-badger/id6761143693"
   },
 
   FP_CDN_DOMAINS: new Set([
@@ -62,6 +63,17 @@ let exports = {
     'cdn.jsdelivr.net',
     'gadasource.storage.googleapis.com',
   ]),
+
+  CONTENT_SCRIPTS: [{
+    id: "dnt_signal",
+    js: ["js/contentscripts/dnt.js"],
+    matches: ["<all_urls>"],
+    allFrames: true,
+    matchOriginAsFallback: true, // crbug.com/55084
+    runAt: "document_start",
+    world: ((typeof chrome != "undefined") && chrome.scripting && chrome.scripting.ExecutionWorld && chrome.scripting.ExecutionWorld.MAIN) || 'MAIN',
+    persistAcrossSessions: false,
+  }]
 };
 
 exports.BLOCKED_ACTIONS = new Set([

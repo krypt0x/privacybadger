@@ -64,8 +64,7 @@ function getPromo(linkRotation) {
 
 /* if they aint seen the comic*/
 function showNagMaybe() {
-  var $nag = $("#instruction");
-  var $outer = $("#instruction-outer");
+  let nag = document.getElementById('instruction');
   let intro_page_url = chrome.runtime.getURL("/skin/firstRun.html");
 
   function _setSeenComic(cb) {
@@ -75,20 +74,18 @@ function showNagMaybe() {
     }, cb);
   }
 
-  function _setSeenLearningPrompt(cb) {
-    chrome.runtime.sendMessage({
-      type: "seenLearningPrompt"
-    }, cb);
-  }
-
   function _hideNag() {
-    $nag.fadeOut();
-    $outer.fadeOut();
+    function _closeDialog() {
+      nag.removeEventListener('transitionend', _closeDialog);
+      nag.close();
+      nag.classList.remove('closing');
+    }
+
+    nag.addEventListener('transitionend', _closeDialog);
+    nag.classList.add('closing');
   }
 
   function _showNag() {
-    $nag.show();
-    $outer.show();
     // Attach event listeners
     $('#fittslaw').on("click", function (e) {
       e.preventDefault();
@@ -96,12 +93,15 @@ function showNagMaybe() {
         _hideNag();
       });
     });
+
     $("#intro-reminder-btn").on("click", function () {
       chrome.tabs.create({ url: intro_page_url });
       _setSeenComic(() => {
         window.close();
       });
     });
+
+    nag.showModal();
   }
 
   function _showError(error_text) {
@@ -109,8 +109,8 @@ function showNagMaybe() {
 
     $('#error-message').text(error_text);
 
-    $('#error-text').show().find('a')
-      .addClass('cta-button')
+    let $cta = $('#error-text').show().find('a');
+    $cta.addClass('cta-button')
       .css({
         borderRadius: '3px',
         display: 'inline-block',
@@ -124,39 +124,12 @@ function showNagMaybe() {
       _hideNag();
     });
 
-    $nag.show();
-    $outer.show();
-  }
-
-  function _showLearningPrompt() {
-    $('#instruction-text').hide();
-
-    $("#learning-prompt-btn").on("click", function () {
-      chrome.tabs.create({
-        url: "https://www.eff.org/badger-evolution"
-      });
-      _setSeenLearningPrompt(function () {
-        window.close();
-      });
-    });
-
-    $('#fittslaw').on("click", function (e) {
-      e.preventDefault();
-      _setSeenLearningPrompt(function () {
-        _hideNag();
-      });
-    });
-
-    $('#learning-prompt-div').show();
-    $nag.show();
-    $outer.show();
+    nag.showModal();
+    $cta[0].focus();
   }
 
   if (POPUP_DATA.criticalError) {
     _showError(POPUP_DATA.criticalError);
-
-  } else if (POPUP_DATA.showLearningPrompt) {
-    _showLearningPrompt();
 
   } else if (!POPUP_DATA.settings.seenComic) {
     // if the user never engaged with the welcome page, show the reminder
@@ -280,10 +253,16 @@ function init() {
   let promo = getPromo(POPUP_DATA.popupPromos || []);
   if (promo) {
     let promo_text = chrome.i18n.getMessage(promo.text);
+    if (!promo_text) {
+      promo_text = promo.fallbackText;
+    }
     if (promo_text && promo.url && promo.icon) {
       $("#cta-link").attr("href", promo.url);
       $('#cta-text').text(promo_text);
       $('#cta-icon').removeClass('ui-icon-heart').addClass(promo.icon);
+      if (promo.iconColor) {
+        $('#cta-icon').css("color", promo.iconColor);
+      }
     }
   }
 
@@ -561,7 +540,7 @@ function revertDomainControl(event) {
  * Tooltip that explains how to enable signing into websites with Google.
  */
 function createBreakageNote(domain, i18n_message_key) {
-  if (!POPUP_DATA.settings.seenComic || POPUP_DATA.showLearningPrompt || POPUP_DATA.criticalError) {
+  if (!POPUP_DATA.settings.seenComic || POPUP_DATA.criticalError) {
     return;
   }
 
@@ -734,7 +713,7 @@ function refreshPopup() {
   // or when there is a visible breakage note,
   // or when there is at least one breakage warning
   if (POPUP_DATA.settings.showExpandedTrackingSection || (
-    (POPUP_DATA.settings.seenComic && !POPUP_DATA.showLearningPrompt && !POPUP_DATA.criticalError) &&
+    (POPUP_DATA.settings.seenComic && !POPUP_DATA.criticalError) &&
     Object.keys(BREAKAGE_NOTE_DOMAINS).some(d =>
       POPUP_DATA.trackers[d] == constants.BLOCK ||
         POPUP_DATA.trackers[d] == constants.COOKIEBLOCK)

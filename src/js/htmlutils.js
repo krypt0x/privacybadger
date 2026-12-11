@@ -177,7 +177,7 @@ let htmlUtils = {
   getOriginHtml: (function () {
 
     const breakage_warning_tooltip = i18n.getMessage('breakage_warning_tooltip'),
-      remove_button_label = i18n.getMessage('remove_button');
+      remove_button_label = i18n.getMessage('options_domain_remove', 'XXX');
 
     return function (fqdn, action, show_breakage_warning, show_breakage_note, blockedFpScripts) {
       action = escape_html(action);
@@ -220,7 +220,7 @@ let htmlUtils = {
     <span class="origin-inner tooltip" title="${domain_tooltip}" role="heading" aria-level="4" aria-label="${domain_tooltip}">${dnt_html}${shield_icon}${fqdn}</span>
   </div>
   ${htmlUtils.getToggleHtml(fqdn, action, blockedFpScripts)}
-  <a href="" class="removeDomain" role="button" aria-label="${remove_button_label}">&#10006</a>
+  <button class="remove-domain" aria-label="${remove_button_label.replace('XXX', fqdn)}">&#10006</button>
 </div>
       `.trim();
     };

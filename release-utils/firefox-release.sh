@@ -10,7 +10,7 @@ if [ $# -ne 1 ] ; then
 fi
 TARGET="$1"
 
-LATEST_SDK_VERSION=10.4.0
+LATEST_SDK_VERSION=10.8.0
 WEB_EXT=../node_modules/.bin/web-ext
 PATCHER=../scripts/patch_manifest.py
 
@@ -35,15 +35,6 @@ if [ -z "$AMO_API_KEY" ] || [ -z "$AMO_API_SECRET" ]; then
   echo "Missing AMO API credentials"
   exit 1
 fi
-
-echo "Fixing author value for Firefox"
-$PATCHER ../checkout/src/manifest.json 'set' 'author' 'privacybadger-owner@eff.org'
-
-echo "Removing Chrome's storage.managed_schema"
-$PATCHER ../checkout/src/manifest.json 'del' 'storage'
-
-echo "Removing Chrome's update_url"
-$PATCHER ../checkout/src/manifest.json 'del' 'update_url'
 
 # lint the checkout folder
 $WEB_EXT lint -s ../checkout/src

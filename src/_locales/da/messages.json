@@ -4,8 +4,8 @@
         "description": "The name of this extension."
     },
     "description": {
-        "message": "Lærer automatisk at blokere skjulte sporinger. Fra digital rettighedsnonprofit EFF for at stoppe virksomheder i at udspionere dig.",
-        "description": "Extension description used by browsers and extension store websites. LIMITED TO 132 CHARACTERS. See also 'intro_welcome', 'share_base_message' and 'intro_learns_paragraph' messages."
+        "message": "Stop virksomheder i at spionere på dig online. Lavet af den medlemsstøttede digitale rettigheds-nonprofit EFF.",
+        "description": "Extension description used by browsers and extension store websites. LIMITED TO 132 CHARACTERS."
     },
     "canvas_fingerprinting": {
         "message": "canvas-fingeraftryk",
@@ -60,7 +60,7 @@
         "description": "A link in the popup footer shown sometimes instead of 'Donate to EFF'."
     },
     "popup_sweatshirt_promo": {
-        "message": "Vis din støtte med en ny Privacy Badger sweatshirt!",
+        "message": "Vis din støtte med en Privacy Badger sweatshirt!",
         "description": "A link in the popup footer shown sometimes instead of 'Donate to EFF'."
     },
     "popup_effector_signup": {
@@ -263,9 +263,13 @@
         "message": "Del med dine venner",
         "description": "Title of the Share overlay in the popup; also subheader above social sharing buttons on the intro page"
     },
+    "share_base_message": {
+        "message": "Privacy Badger (privacybadger.org) er en gratis browserudvidelse, lavet af den ledende digitale rettigheds-nonprofit EFF, for at stoppe virksomheder i at spionere på dig online.",
+        "description": "The base message that is always included in the share message"
+    },
     "share_tracker_header": {
         "message": "Privacy Badger blokerede $COUNT$ potentielle trackere på $DOMAIN$:",
-        "description": "Header above the list of tracking domains in the share message.",
+        "description": "Header above the list of tracking domains in the share message",
         "placeholders": {
             "count": {
                 "content": "$1",
@@ -276,10 +280,6 @@
                 "example": "example.com"
             }
         }
-    },
-    "share_base_message": {
-        "message": "Privacy Badger (privacybadger.org) er en browserudvidelse der automatisk lærer at blokere skjulte sporinger. Privacy Badger laves af Electronic Frontier Foundation, en nonprofit der kæmper for dine rettigheder online.",
-        "description": "The base message that is always included in the share message."
     },
     "copy_button_initial": {
         "message": "Kopiér til udklipsholder",
@@ -348,7 +348,7 @@
     },
     "safari_popup_settings_button": {
         "message": "Åbn Safari-indstillinger",
-        "description": "Shown in popup and intro page on Safari (as well as Privacy Badger's macOS app)"
+        "description": "Button shown in popup and intro page on Safari (as well as Privacy Badger's macOS app)"
     },
     "safari_popup_permissions_privacy_policy": {
         "message": "Privacy Badger vil aldrig indsamle eller dele data om din browsning",
@@ -357,6 +357,10 @@
     "firstRun_title": {
         "message": "Tak for at installere Privacy Badger!",
         "description": "Title of intro page"
+    },
+    "intro_logo_alt_text": {
+        "message": "EFF logo",
+        "description": "Alt text for EFF logo on the intro page"
     },
     "intro_eff_header": {
         "message": "Et privatlivsværktøj af $START_HTML$EFF$END_HTML$, en medlemsstøttet nonprofit",
@@ -460,7 +464,7 @@
     },
     "intro_welcome": {
         "message": "Privacy Badger lærer automatisk at blokere skjulte sporinger. Bug et minut på at se hvordan.",
-        "description": "Intro page welcome paragraph."
+        "description": "Intro page welcome paragraph"
     },
     "intro_beyond_ads": {
         "message": "Fanger luskede sporinger",
@@ -567,6 +571,10 @@
     "options_general_settings": {
         "message": "Generelle Indstillinger",
         "description": "This is an options page tab heading."
+    },
+    "options_safari_icon_style_checkbox": {
+        "message": "Brug værktøjsbjælkeikon med Safari-stil",
+        "description": "Checkbox label in general settings on Safari"
     },
     "show_counter_checkbox": {
         "message": "Vis antal sporinger",
@@ -744,9 +752,19 @@
             }
         }
     },
+    "options_domain_remove": {
+        "message": "Fjern $DOMAIN$",
+        "description": "Alt text for the remove domain icon in the list of tracking domains on the options page",
+        "placeholders": {
+            "domain": {
+                "content": "$1",
+                "example": "example.com"
+            }
+        }
+    },
     "options_remove_origin_confirm": {
         "message": "Er du sikker på at du vil fjerne dette domæne fra Privacy Badger?",
-        "description": "Confirmation shown when you click to remove a domain from Privacy Badger's tracking domains list on the options page."
+        "description": "Confirmation shown when you click to remove a domain the list of tracking domains on the options page"
     },
     "data_settings": {
         "message": "Håndter Data",
@@ -856,22 +874,6 @@
         "message": "Lær hvordan Privacy Badger beskytter dit privatliv",
         "description": "Part of a reminder to visit the intro page. Shown in popup until the user clicks on the reminder link or browses through the intro page."
     },
-    "learning_prompt_text1": {
-        "message": "Privacy Badger vil ikke længere lære fra din browsning som standard.",
-        "description": "First part of a prompt to visit the blog."
-    },
-    "learning_prompt_text2": {
-        "message": "Klik nedenfor for at lære mere.",
-        "description": "Second part of a prompt to visit the blog."
-    },
-    "learning_prompt_button": {
-        "message": "Lær hvordan Privacy Badger ændrer sig",
-        "description": "Button text, part of a prompt to visit the blog."
-    },
-    "deprecated_setting": {
-        "message": "Følgende indstilling er ved at blive udfaset og vil blive fjernet i en fremtidig opdatering af Privacy Badger:",
-        "description": "Followed by the label of the deprecated setting (for example: 'Prevent WebRTC...')"
-    },
     "learn_more_link": {
         "message": "Besøg $LINK$ for at lære mere.",
         "description": "Reusable 'learn more link' message",
@@ -882,9 +884,9 @@
             }
         }
     },
-    "acknowledgement_action": {
-        "message": "Jeg forstår",
-        "description": "Acknowledgement button text"
+    "learn_more": {
+        "message": "Lær mere",
+        "description": "Reusable 'learn more' message used as alt text for help icons, etc."
     },
     "social_tooltip_pb_has_replaced": {
         "message": "Privacy Badger har erstattet denne $BUTTON$ knap",

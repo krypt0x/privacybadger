@@ -4,8 +4,8 @@
         "description": "The name of this extension."
     },
     "description": {
-        "message": "Bloque les traceurs cachés. Crée par la FFÉ, OSBL de défense des droits numériques, pour empêcher les entreprises de vous espionner.",
-        "description": "Extension description used by browsers and extension store websites. LIMITED TO 132 CHARACTERS. See also 'intro_welcome', 'share_base_message' and 'intro_learns_paragraph' messages."
+        "message": "Empêchez les entreprises de vous épier en ligne. Créée par FFÉ, OSBL de défense des droits numériques financé par ses membres.",
+        "description": "Extension description used by browsers and extension store websites. LIMITED TO 132 CHARACTERS."
     },
     "canvas_fingerprinting": {
         "message": "pistage par empreinte numérique unique",
@@ -60,7 +60,7 @@
         "description": "A link in the popup footer shown sometimes instead of 'Donate to EFF'."
     },
     "popup_sweatshirt_promo": {
-        "message": "Montrez votre soutien avec un nouveau chandail en coton molletonné Privacy Badger.",
+        "message": "Montrez votre soutien avec un chandail en coton molletonné Privacy Badger.",
         "description": "A link in the popup footer shown sometimes instead of 'Donate to EFF'."
     },
     "popup_effector_signup": {
@@ -263,9 +263,13 @@
         "message": "Parlez-en à vos amis",
         "description": "Title of the Share overlay in the popup; also subheader above social sharing buttons on the intro page"
     },
+    "share_base_message": {
+        "message": "Privacy Badger (privacybadger.org) est une extension pour navigateurs gratuite créée par la FFÉ, le principal OSBL de défense des droits numériques, pour empêcher les entreprises de vous épier sur Internet.",
+        "description": "The base message that is always included in the share message"
+    },
     "share_tracker_header": {
         "message": "Privacy Badger a bloqué $COUNT$ traceurs potentiels sur $DOMAIN$ :",
-        "description": "Header above the list of tracking domains in the share message.",
+        "description": "Header above the list of tracking domains in the share message",
         "placeholders": {
             "count": {
                 "content": "$1",
@@ -276,10 +280,6 @@
                 "example": "example.com"
             }
         }
-    },
-    "share_base_message": {
-        "message": "Privacy Badger (privacybadger.org) est une extension pour navigateurs qui apprend automatiquement à bloquer les traceurs cachés. Privacy Badger est conçue par la Fondation Frontière Électronique, un organisme sans but lucratif qui se bat pour vos droits sur Internet.",
-        "description": "The base message that is always included in the share message."
     },
     "copy_button_initial": {
         "message": "Copier dans le presse-papiers",
@@ -348,7 +348,7 @@
     },
     "safari_popup_settings_button": {
         "message": "Ouvrir les réglages de Safari",
-        "description": "Shown in popup and intro page on Safari (as well as Privacy Badger's macOS app)"
+        "description": "Button shown in popup and intro page on Safari (as well as Privacy Badger's macOS app)"
     },
     "safari_popup_permissions_privacy_policy": {
         "message": "Privacy Badger ne collecte ni ne partage jamais de données sur votre navigation",
@@ -357,6 +357,10 @@
     "firstRun_title": {
         "message": "Nous vous remercions d’avoir installé Privacy Badger",
         "description": "Title of intro page"
+    },
+    "intro_logo_alt_text": {
+        "message": "Logo de la FFÉ",
+        "description": "Alt text for EFF logo on the intro page"
     },
     "intro_eff_header": {
         "message": "Un outil de protection de la vie privée par la $START_HTML$FFÉ$END_HTML$, un organisme sans but lucratif financé par ses membres",
@@ -460,7 +464,7 @@
     },
     "intro_welcome": {
         "message": "Privacy Badger apprend automatiquement à bloquer les traceurs cachés. Prenez une minute pour comprendre comment.",
-        "description": "Intro page welcome paragraph."
+        "description": "Intro page welcome paragraph"
     },
     "intro_beyond_ads": {
         "message": "Intercepte les traceurs sournois",
@@ -567,6 +571,10 @@
     "options_general_settings": {
         "message": "Paramètres généraux",
         "description": "This is an options page tab heading."
+    },
+    "options_safari_icon_style_checkbox": {
+        "message": "Utiliser une icône de barre d’outils de type Safari",
+        "description": "Checkbox label in general settings on Safari"
     },
     "show_counter_checkbox": {
         "message": "Afficher le nombre de traceurs",
@@ -744,9 +752,19 @@
             }
         }
     },
+    "options_domain_remove": {
+        "message": "Supprimer $DOMAIN$",
+        "description": "Alt text for the remove domain icon in the list of tracking domains on the options page",
+        "placeholders": {
+            "domain": {
+                "content": "$1",
+                "example": "example.com"
+            }
+        }
+    },
     "options_remove_origin_confirm": {
         "message": "Voulez-vous vraiment supprimer ce domaine de Privacy Badger ?",
-        "description": "Confirmation shown when you click to remove a domain from Privacy Badger's tracking domains list on the options page."
+        "description": "Confirmation shown when you click to remove a domain the list of tracking domains on the options page"
     },
     "data_settings": {
         "message": "Gérer les données",
@@ -856,22 +874,6 @@
         "message": "Découvrez comment Privacy Badger protège votre vie privée et vos données personnelles",
         "description": "Part of a reminder to visit the intro page. Shown in popup until the user clicks on the reminder link or browses through the intro page."
     },
-    "learning_prompt_text1": {
-        "message": "Privacy Badger n’apprendra plus de votre navigation par défaut.",
-        "description": "First part of a prompt to visit the blog."
-    },
-    "learning_prompt_text2": {
-        "message": "Cliquez ci-dessous pour en apprendre davantage.",
-        "description": "Second part of a prompt to visit the blog."
-    },
-    "learning_prompt_button": {
-        "message": "Découvrez comment Privacy Badger change",
-        "description": "Button text, part of a prompt to visit the blog."
-    },
-    "deprecated_setting": {
-        "message": "Le paramètre suivant est déconseillé et sera supprimé dans une mise à jour future de Privacy Badger :",
-        "description": "Followed by the label of the deprecated setting (for example: 'Prevent WebRTC...')"
-    },
     "learn_more_link": {
         "message": "Consultez $LINK$ pour en apprendre davantage.",
         "description": "Reusable 'learn more link' message",
@@ -882,9 +884,9 @@
             }
         }
     },
-    "acknowledgement_action": {
-        "message": "Je comprends",
-        "description": "Acknowledgement button text"
+    "learn_more": {
+        "message": "En savoir plus",
+        "description": "Reusable 'learn more' message used as alt text for help icons, etc."
     },
     "social_tooltip_pb_has_replaced": {
         "message": "Privacy Badger a remplacé ce bouton $BUTTON$",

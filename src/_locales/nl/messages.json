@@ -4,11 +4,11 @@
         "description": "The name of this extension."
     },
     "description": {
-        "message": "Automatically learns to block hidden trackers. Made by leading digital rights nonprofit EFF to stop companies from spying on you.",
-        "description": "Extension description used by browsers and extension store websites. LIMITED TO 132 CHARACTERS. See also 'intro_welcome', 'share_base_message' and 'intro_learns_paragraph' messages."
+        "message": "Stop companies from spying on you online. Made by member-supported digital rights nonprofit EFF.",
+        "description": "Extension description used by browsers and extension store websites. LIMITED TO 132 CHARACTERS."
     },
     "canvas_fingerprinting": {
-        "message": "canvas fingerprinting",
+        "message": "canvas-vingerafdrukken",
         "description": "Canvas fingerprinting is the tracking method described in https://en.wikipedia.org/wiki/Canvas_fingerprinting"
     },
     "popup_help_button": {
@@ -52,19 +52,19 @@
         "description": "Button in the popup and title of the error reporting form overlay."
     },
     "popup_donate_to_eff": {
-        "message": "Donate to EFF—a nonprofit defending digital privacy",
+        "message": "Doneer aan EFF — een non-profitorganisatie die digitale privacy verdedigt",
         "description": "A link in the popup footer."
     },
     "popup_review_pb": {
-        "message": "Enjoying Privacy Badger? Leave a review!",
+        "message": "Geniet u van Privacy Badger? Laat een recensie achter!",
         "description": "A link in the popup footer shown sometimes instead of 'Donate to EFF'."
     },
     "popup_sweatshirt_promo": {
-        "message": "Show your support with a new Privacy Badger sweatshirt!",
+        "message": "Toon uw steun met een Privacy Badger-trui!",
         "description": "A link in the popup footer shown sometimes instead of 'Donate to EFF'."
     },
     "popup_effector_signup": {
-        "message": "Get the latest privacy news from EFF",
+        "message": "Ontvang het laatste privacynieuws van EFF",
         "description": "A link in the popup footer shown sometimes instead of 'Donate to EFF'."
     },
     "version": {
@@ -144,7 +144,7 @@
         }
     },
     "badger_status_blocked_scripts": {
-        "message": "Geblokkeerde cookies en fingerprintingscripts van $DOMAIN$",
+        "message": "Geblokkeerde cookies en vingerafdrukkenscripts van $DOMAIN$",
         "description": "Tooltip for cookie-blocked domains that tried to load one or more fingerprinting scripts.",
         "placeholders": {
             "domain": {
@@ -178,7 +178,7 @@
         "description": "Tooltip shown over an EFF's DNT policy-compliant domain name in the list of domains in the popup or under the Tracking Domains tab on the options page."
     },
     "domain_slider_label": {
-        "message": "Settings for $DOMAIN$",
+        "message": "Instellingen voor $DOMAIN$",
         "description": "Screenreader-accessible label for domain sliders",
         "placeholders": {
             "domain": {
@@ -224,7 +224,7 @@
         "description": "Popup domain slider list header text. Separates domains with detected tracking from domains where no tracking has yet been detected."
     },
     "non_tracker_tip": {
-        "message": "Momenteel controleert Privacy Badger alleen of derde partijen cookies, lokale opslag met HTML5 of canvas-fingerprinting gebruiken om uw surfgedrag te volgen. Sommige van deze domeinen gebruiken wellicht volgmethoden die Privacy Badger (nog) niet detecteert.",
+        "message": "Momenteel controleert Privacy Badger alleen of derde partijen cookies, lokale opslag met HTML5 of canvas-vingerafdrukken gebruiken om uw surfgedrag te volgen. Sommige van deze domeinen gebruiken wellicht volgmethoden die Privacy Badger (nog) niet detecteert.",
         "description": "Tooltip for the 'non_tracker' message."
     },
     "report_input_label": {
@@ -263,9 +263,13 @@
         "message": "Vertel uw kennissen over Privacy Badger",
         "description": "Title of the Share overlay in the popup; also subheader above social sharing buttons on the intro page"
     },
+    "share_base_message": {
+        "message": "Privacy Badger (privacybadger.org) is a free browser extension made by the leading digital rights nonprofit EFF to stop companies from spying on you online.",
+        "description": "The base message that is always included in the share message"
+    },
     "share_tracker_header": {
         "message": "Privacy Badger heeft $COUNT$ potentiële volgers geblokkeerd op $DOMAIN$:",
-        "description": "Header above the list of tracking domains in the share message.",
+        "description": "Header above the list of tracking domains in the share message",
         "placeholders": {
             "count": {
                 "content": "$1",
@@ -276,10 +280,6 @@
                 "example": "example.com"
             }
         }
-    },
-    "share_base_message": {
-        "message": "Privacy Badger (privacybadger.org) is a browser extension that automatically learns to block hidden trackers. Privacy Badger is made by the Electronic Frontier Foundation, a nonprofit that fights for your rights online.",
-        "description": "The base message that is always included in the share message."
     },
     "copy_button_initial": {
         "message": "Kopiëren naar klembord",
@@ -348,7 +348,7 @@
     },
     "safari_popup_settings_button": {
         "message": "Open Safari settings",
-        "description": "Shown in popup and intro page on Safari (as well as Privacy Badger's macOS app)"
+        "description": "Button shown in popup and intro page on Safari (as well as Privacy Badger's macOS app)"
     },
     "safari_popup_permissions_privacy_policy": {
         "message": "Privacy Badger will never collect or share data about your browsing",
@@ -358,8 +358,12 @@
         "message": "Bedankt voor het installeren van Privacy Badger!",
         "description": "Title of intro page"
     },
+    "intro_logo_alt_text": {
+        "message": "EFF logo",
+        "description": "Alt text for EFF logo on the intro page"
+    },
     "intro_eff_header": {
-        "message": "A privacy tool by $START_HTML$EFF$END_HTML$, a member-supported nonprofit",
+        "message": "Een privacytool van $START_HTML$EFF$END_HTML$, een door leden gesteunde non-profitorganisatie",
         "description": "Message in the header of intro page",
         "placeholders": {
             "start_html": {
@@ -373,11 +377,11 @@
         }
     },
     "intro_nag_header": {
-        "message": "Almost done!",
+        "message": "Bijna klaar!",
         "description": "Intro page subheading in Chrome (also in macOS app for Safari)"
     },
     "intro_pin_nudge": {
-        "message": "$START_SPAN_TAG$Pin Privacy Badger to your toolbar$END_SPAN_TAG$ for easy access to the \"$DISABLE_FOR_SITE$\" button.",
+        "message": "$START_SPAN_TAG$Pin Privacy Badger vast aan uw werkbalk$END_SPAN_TAG$ voor eenvoudige toegang tot de knop \"$DISABLE_FOR_SITE$\".",
         "description": "Intro page paragraph in Chrome",
         "placeholders": {
             "start_span_tag": {
@@ -393,15 +397,15 @@
         }
     },
     "intro_pin_instructions": {
-        "message": "Om het icoon van Privacy Badger vast te zetten, klik je op het puzzelstuk-icoon in de werkbalk van je browser.  Klik daarna op het duimspijkericoon naast Privacy Badger.",
+        "message": "Om het icoon van Privacy Badger vast te zetten, klik je op het puzzelstuk-icoon in de werkbalk van uw browser.  Klik daarna op het duimspijkericoon naast Privacy Badger.",
         "description": "Alt text for pinning instructions image on intro page in Chrome"
     },
     "intro_animation_button_stop": {
-        "message": "Stop animation",
+        "message": "Animatie stoppen",
         "description": "Intro page button to stop the pinning instructions animation"
     },
     "intro_animation_button_play": {
-        "message": "Play animation",
+        "message": "Animatie afspelen",
         "description": "Intro page button to play the pinning instructions animation"
     },
     "safari_intro_settings_instructions": {
@@ -425,11 +429,11 @@
         }
     },
     "intro_disable_header": {
-        "message": "One tip before you enjoy better browsing",
+        "message": "Eén tip voordat u kunt genieten van beter browsen",
         "description": "Subheading on intro page for the section explaining the disable button in Firefox"
     },
     "intro_disable_button_context": {
-        "message": "Privacy Badger is all set to protect you from hidden trackers. But blocking trackers sometimes breaks websites.",
+        "message": "Privacy Badger is klaar om u te beschermen tegen verborgen volgers. Maar het blokkeren van volgers kan soms websites verstoren.",
         "description": "First paragraph of the disable button section of intro page"
     },
     "intro_disable_button": {
@@ -451,16 +455,16 @@
         }
     },
     "intro_features_header": {
-        "message": "Privacy Badger protects your browsing from trackers.",
+        "message": "Privacy Badger beschermt uw browsen tegen volgers.",
         "description": "Intro page header introducing Privacy Badger features section"
     },
     "intro_features_subheader": {
-        "message": "Learn how.",
+        "message": "Ontdek hoe.",
         "description": "Intro page subheader introducing Privacy Badger features section"
     },
     "intro_welcome": {
-        "message": "Privacy Badger automatically learns to block hidden trackers. Take a minute to see how.",
-        "description": "Intro page welcome paragraph."
+        "message": "Privacy Badger leert automatisch om verborgen volgers te blokkeren. Neem een minuut de tijd om te zien hoe.",
+        "description": "Intro page welcome paragraph"
     },
     "intro_beyond_ads": {
         "message": "Vangt stiekeme volgers",
@@ -483,7 +487,7 @@
         "description": "Intro page paragraph."
     },
     "intro_not_an_adblocker_paragraph2": {
-        "message": "Hidden tracking happens in all sorts of ways; ads are just the visible tip of the iceberg. Privacy Badger doesn't block ads unless they happen to be tracking you.",
+        "message": "Verborgen volgen gebeurt op allerlei manieren; advertenties zijn slechts het zichtbare topje van de ijsberg. Privacy Badger blokkeert geen advertenties, tenzij ze u toevallig ook volgen.",
         "description": "Intro page paragraph"
     },
     "intro_open_popup": {
@@ -499,7 +503,7 @@
         "description": "Part of the 'donate' section on the intro page."
     },
     "intro_donate1": {
-        "message": "Wanneer u Privacy Badger gebruikt vecht u met de <a href='https://www.eff.org/' target='_blank'>Electronic Frontier Foundation</a> en miljoenen andere gebruikers in de strijd voor privacy. Wij zijn een organisatie zonder winstoogmerk die vecht voor uw online rechten. Bedankt voor het deelnemen!",
+        "message": "Wanneer u Privacy Badger gebruikt vecht u met de <a href='https://www.eff.org/' target='_blank'>Electronic Frontier Foundation</a> en miljoenen andere gebruikers in de strijd voor privacy. Wij zijn een non-profitorganisatie die vecht voor uw online rechten. Bedankt voor het deelnemen!",
         "description": "Part of the 'donate' section on the intro page."
     },
     "intro_donate_subheading": {
@@ -519,7 +523,7 @@
         "description": "Text shown when you hover over the social sharing buttons on the intro page."
     },
     "share_button_title_bluesky": {
-        "message": "Share on Bluesky",
+        "message": "Op Bluesky delen",
         "description": "Text shown when you hover over the social sharing buttons on the intro page."
     },
     "intro_link_policy": {
@@ -535,11 +539,11 @@
         "description": "Options page tab heading"
     },
     "options_disable_tip_title": {
-        "message": "How to disable Privacy Badger without leaving the site",
+        "message": "Privacy Badger uitschakelen zonder de site te verlaten",
         "description": "Title of tip container on Disabled Sites tab"
     },
     "options_disable_tip_alt": {
-        "message": "First, click on Privacy Badger's icon in your browser toolbar. Then, click the \"$DISABLE_FOR_SITE$\" button.",
+        "message": "Klik eerst op het icoon van Privacy Badger in de werkbalk van uw browser. Klik vervolgens op de knop \"$DISABLE_FOR_SITE$\".",
         "description": "Alt text for image inside tip container on Disabled Sites tab",
         "placeholders": {
             "disable_for_site": {
@@ -567,6 +571,10 @@
     "options_general_settings": {
         "message": "Algemene instellingen",
         "description": "This is an options page tab heading."
+    },
+    "options_safari_icon_style_checkbox": {
+        "message": "Use Safari-style toolbar icon",
+        "description": "Checkbox label in general settings on Safari"
     },
     "show_counter_checkbox": {
         "message": "Het aantal geblokkeerde volgers weergeven",
@@ -637,7 +645,7 @@
         "description": "Header text on the Widget Replacement tab"
     },
     "options_hide_social_widgets": {
-        "message": "Block but don't replace the following widgets:",
+        "message": "De volgende widgets blokkeren maar niet vervangen:",
         "description": "Label for a form on the Widget Replacement tab"
     },
     "options_widget_site_exceptions_header": {
@@ -744,9 +752,19 @@
             }
         }
     },
+    "options_domain_remove": {
+        "message": "Remove $DOMAIN$",
+        "description": "Alt text for the remove domain icon in the list of tracking domains on the options page",
+        "placeholders": {
+            "domain": {
+                "content": "$1",
+                "example": "example.com"
+            }
+        }
+    },
     "options_remove_origin_confirm": {
         "message": "Weet u zeker dat u dit domein van Privacy Badger wilt verwijderen?",
-        "description": "Confirmation shown when you click to remove a domain from Privacy Badger's tracking domains list on the options page."
+        "description": "Confirmation shown when you click to remove a domain the list of tracking domains on the options page"
     },
     "data_settings": {
         "message": "Gegevens beheren",
@@ -856,22 +874,6 @@
         "message": "Meer leren over hoe Privacy Badger uw privacy beschermt",
         "description": "Part of a reminder to visit the intro page. Shown in popup until the user clicks on the reminder link or browses through the intro page."
     },
-    "learning_prompt_text1": {
-        "message": "Privacy Badger zal niet langer standaard leren van uw surfgedrag.",
-        "description": "First part of a prompt to visit the blog."
-    },
-    "learning_prompt_text2": {
-        "message": "Klik hieronder om meer te leren.",
-        "description": "Second part of a prompt to visit the blog."
-    },
-    "learning_prompt_button": {
-        "message": "Lees how Privacy Badger verandert",
-        "description": "Button text, part of a prompt to visit the blog."
-    },
-    "deprecated_setting": {
-        "message": "De volgende instelling zal uit een toekomstige versie van Privacy Badger worden verwijderd:",
-        "description": "Followed by the label of the deprecated setting (for example: 'Prevent WebRTC...')"
-    },
     "learn_more_link": {
         "message": "Bezoek $LINK$ voor meer informatie.",
         "description": "Reusable 'learn more link' message",
@@ -882,9 +884,9 @@
             }
         }
     },
-    "acknowledgement_action": {
-        "message": "Ik snap het",
-        "description": "Acknowledgement button text"
+    "learn_more": {
+        "message": "Learn more",
+        "description": "Reusable 'learn more' message used as alt text for help icons, etc."
     },
     "social_tooltip_pb_has_replaced": {
         "message": "Privacy Badger heeft deze $BUTTON$-knop vervangen",

@@ -16,6 +16,7 @@
  */
 
 import { extractHostFromURL, getBaseDomain } from "../lib/basedomain.js";
+import { getDntScriptExcludeMatches } from "../lib/scripting/utils.js";
 
 import { log } from "./bootstrap.js";
 import constants from "./constants.js";
@@ -62,7 +63,7 @@ function Badger(from_qunit) {
   log("Initializing Privacy Badger ...");
   let self = this;
 
-  self.startTime = new Date();
+  self.startTime = Date.now();
   self.isFirstRun = false;
   self.isUpdate = false;
   self.isAndroid = false;
@@ -119,7 +120,13 @@ function Badger(from_qunit) {
     self.initializeCnames().catch(console.error);
 
     // seed data depends on the yellowlist
+    // dnt_signal content script registration depends on GPC exceptions
     await pbconfigPromise;
+
+    if (!from_qunit) {
+      self.registerContentScripts();
+    }
+
     let seedDataPromise = self.updateTrackerData().catch(console.error);
 
     // set badge text color to white in Firefox 63+
@@ -173,6 +180,34 @@ Badger.prototype = {
   cnameDomains: {},
 
   // Methods
+
+  /**
+   * Registers content scripts on startup.
+   */
+  registerContentScripts: function () {
+    let self = this,
+      prefs = self.getSettings();
+
+    let scripts = constants.CONTENT_SCRIPTS
+      .filter(item => {
+        switch (item.id) {
+        case "dnt_signal":
+          return prefs.getItem('sendDNTSignal');
+        default:
+          return true;
+        }
+      })
+      .map(item => {
+        // TODO what we actually want is excludeTopFrameMatches
+        // https://github.com/w3c/webextensions/issues/763
+        item.excludeMatches = getDntScriptExcludeMatches();
+        return item;
+      });
+
+    if (scripts.length) {
+      browser.scripting.registerContentScripts(scripts);
+    }
+  },
 
   /**
    * Sets various browser privacy overrides.
@@ -291,7 +326,8 @@ Badger.prototype = {
       data;
 
     try {
-      response = await fetch(constants.SEED_DATA_LOCAL_URL);
+      let url = chrome.runtime.getURL(constants.SEED_DATA_LOCAL_PATH);
+      response = await fetch(url);
     } catch (err) {
       console.error(err);
       throw new Error("Failed to fetch seed data");
@@ -553,11 +589,25 @@ Badger.prototype = {
     log(`Finished saving action ${userAction} for ${domain}`);
   },
 
+  /**
+   * Fetches known tracker CNAME alias data,
+   * then populates cnameDomains.
+   *
+   * @returns {Promise}
+   */
   initializeCnames: function () {
-    return fetch(constants.CNAME_DOMAINS_LOCAL_URL)
+    let url = chrome.runtime.getURL(constants.CNAME_DOMAINS_LOCAL_PATH);
+    return fetch(url)
       .then(response => response.json())
       .then(data => {
-        badger.cnameDomains = data;
+        for (let tracker of Object.keys(data)) {
+          if (data[tracker].length) {
+            for (let cname of data[tracker]) {
+              badger.cnameDomains[cname] = tracker;
+            }
+          }
+        }
+        log("Initialized CNAMEs");
       });
   },
 
@@ -656,20 +706,46 @@ Badger.prototype = {
       self.getPrivateSettings().setItem('sitefixes', sitefixes);
     }
 
-    if (utils.hasOwn(data, 'popup_promos')) {
-      let popupPromos = data.popup_promos;
+    if (utils.hasOwn(data, 'popup_promos_v2')) {
+      let popupPromos = data.popup_promos_v2;
 
       if (utils.hasOwn(constants.REVIEW_LINKS, constants.BROWSER)) {
-        // Set the review link for the user's browser
+        // set the review link for the user's browser
         for (let promo of popupPromos) {
           if (promo.text === "popup_review_pb") {
             promo.url = constants.REVIEW_LINKS[constants.BROWSER];
           }
         }
-      } else {
-        // Remove the review promo from rotation when no review URL was defined
-        popupPromos = popupPromos.filter(promo => promo.text !== "popup_review_pb");
       }
+
+      // validate: remove empty and invalid promos
+      popupPromos = popupPromos.filter(promo => {
+        try {
+          // first check required fields
+          if (promo.url && (new URL(promo.url).protocol) == "https:") {
+            // reject promos with invalid* colors (optional field)
+            // [*] only hex colors are supported at this time
+            if (promo.iconColor && !/^#[A-Fa-f0-9]{3,6}$/.test(promo.iconColor)) {
+              return false;
+            }
+
+            // remove promos meant for other browsers (optional fields)
+            if (promo.includeBrowsers) {
+              if (!promo.includeBrowsers.includes(constants.BROWSER)) {
+                return false;
+              }
+            } else if (promo.excludeBrowsers) {
+              if (promo.excludeBrowsers.includes(constants.BROWSER)) {
+                return false;
+              }
+            }
+
+            return true;
+          }
+        } catch (ex) { /* noop */ }
+
+        return false;
+      });
 
       self.getPrivateSettings().setItem('popupPromos', popupPromos);
     }
@@ -689,7 +765,8 @@ Badger.prototype = {
       return;
     }
 
-    await self.ingestPbconfig(constants.PBCONFIG_LOCAL_URL);
+    let url = chrome.runtime.getURL(constants.PBCONFIG_LOCAL_PATH);
+    await self.ingestPbconfig(url);
 
     if (!self.getPrivateSettings().getItem('doneLoadingYellowlist')) {
       self.storage.forceSync('action_map', function () {
@@ -714,8 +791,15 @@ Badger.prototype = {
    */
   initPbconfigUpdates: function () {
     let self = this,
-      next_update_time = self.getPrivateSettings().getItem('nextPbconfigUpdateTime'),
+      next_update_time = 0,
       time_now = Date.now();
+
+    // get the latest remote config immediately on updates
+    if (self.isUpdate) {
+      self.getPrivateSettings().setItem("nextPbconfigUpdateTime", 0);
+    } else {
+      next_update_time = self.getPrivateSettings().getItem('nextPbconfigUpdateTime');
+    }
 
     if (time_now < next_update_time) {
       let msec_remaining = next_update_time - time_now;
@@ -863,7 +947,6 @@ Badger.prototype = {
     if (settings.hasItem("isFirstRun")) {
       self.isUpdate = true;
       privateStore.setItem("badgerVersion", version);
-      privateStore.setItem("showLearningPrompt", true);
       settings.deleteItem("isFirstRun");
 
     // new install
@@ -888,7 +971,6 @@ Badger.prototype = {
       ignoredSiteBases: [],
       nextPbconfigUpdateTime: 0,
       popupPromos: [],
-      showLearningPrompt: false,
       sitefixes: {}
     };
     for (let key of Object.keys(privateDefaultSettings)) {
@@ -923,6 +1005,7 @@ Badger.prototype = {
         "legacyWebRtcProtectionUser",
         "nextDntHashesUpdateTime",
         "nextYellowlistUpdateTime",
+        "showLearningPrompt",
         "shownBreakageNotes",
         "showWebRtcDeprecation",
       ].forEach(item => {

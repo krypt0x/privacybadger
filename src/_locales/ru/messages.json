@@ -4,8 +4,8 @@
         "description": "The name of this extension."
     },
     "description": {
-        "message": "Автоматически учится блокировать скрытые трекеры. Сделан ведущей некоммерческой группой EFF, чтобы остановить веб-отслеживание.",
-        "description": "Extension description used by browsers and extension store websites. LIMITED TO 132 CHARACTERS. See also 'intro_welcome', 'share_base_message' and 'intro_learns_paragraph' messages."
+        "message": "Остановите веб-отслеживание. Создано некоммерческой организацией по защите цифровых прав EFF.",
+        "description": "Extension description used by browsers and extension store websites. LIMITED TO 132 CHARACTERS."
     },
     "canvas_fingerprinting": {
         "message": "метод canvas fingerprinting",
@@ -60,11 +60,11 @@
         "description": "A link in the popup footer shown sometimes instead of 'Donate to EFF'."
     },
     "popup_sweatshirt_promo": {
-        "message": "Выразите вашу поддержку с помощью новой толстовки Privacy Badger",
+        "message": "Поддержите нас приобретением толстовки Privacy Badger!",
         "description": "A link in the popup footer shown sometimes instead of 'Donate to EFF'."
     },
     "popup_effector_signup": {
-        "message": "Подпишитесь на последние новости о прайваси от EFF",
+        "message": "Подпишитесь на последние новости о прайваси от EFF",
         "description": "A link in the popup footer shown sometimes instead of 'Donate to EFF'."
     },
     "version": {
@@ -263,9 +263,13 @@
         "message": "Расскажите друзьям",
         "description": "Title of the Share overlay in the popup; also subheader above social sharing buttons on the intro page"
     },
+    "share_base_message": {
+        "message": "Privacy Badger (privacybadger.org) — это бесплатное расширение для браузера, сделанное ведущей некоммерческой группой по защите цифровых прав EFF, чтобы остановить веб-отслеживание.",
+        "description": "The base message that is always included in the share message"
+    },
     "share_tracker_header": {
         "message": "Privacy Badger заблокировал $COUNT$ потенциальных трекеров на $DOMAIN$:",
-        "description": "Header above the list of tracking domains in the share message.",
+        "description": "Header above the list of tracking domains in the share message",
         "placeholders": {
             "count": {
                 "content": "$1",
@@ -276,10 +280,6 @@
                 "example": "example.com"
             }
         }
-    },
-    "share_base_message": {
-        "message": "Privacy Badger (privacybadger.org) — это расширение для браузера, которое автоматически учится блокировать скрытые трекеры. Privacy Badger разработан некоммерческой организацией Electronic Frontier Foundation, которая борется за ваши права в интернете.",
-        "description": "The base message that is always included in the share message."
     },
     "copy_button_initial": {
         "message": "Скопировать в буфер обмена",
@@ -294,7 +294,7 @@
         "description": "Clickable status header text in the popup. Shown when Privacy Badger's link tracking protection is active (for example, on facebook.com)."
     },
     "popup_info_firstparty_description": {
-        "message": "Некоторые веб-сайты $LINK_START$используют слежения ссылок$LINK_END$, чтобы следить за вами при переходе по ссылке на другой веб-сайт. Privacy Badger удаляет слежения из таких ссылок на этом сайте.",
+        "message": "Некоторые сайты $LINK_START$используют отслеживание ссылок$LINK_END$, чтобы следить за вами при переходе по ссылке на другой сайт. Privacy Badger удаляет элементы отслеживания из таких ссылок на этом сайте.",
         "description": "Text revealed by clicking on the link tracking protection header in the popup",
         "placeholders": {
             "link_start": {
@@ -347,8 +347,8 @@
         }
     },
     "safari_popup_settings_button": {
-        "message": "Откройте настройки Safari",
-        "description": "Shown in popup and intro page on Safari (as well as Privacy Badger's macOS app)"
+        "message": "Открыть настройки Safari",
+        "description": "Button shown in popup and intro page on Safari (as well as Privacy Badger's macOS app)"
     },
     "safari_popup_permissions_privacy_policy": {
         "message": "Privacy Badger никогда не будет собирать или распространять данные о ваших действиях в интернете",
@@ -357,6 +357,10 @@
     "firstRun_title": {
         "message": "Спасибо вам за то, что установили Privacy Badger!",
         "description": "Title of intro page"
+    },
+    "intro_logo_alt_text": {
+        "message": "Логотип EFF",
+        "description": "Alt text for EFF logo on the intro page"
     },
     "intro_eff_header": {
         "message": "Инструмент для защиты прайваси, созданный некоммерческой организацией $START_HTML$EFF$END_HTML$",
@@ -460,7 +464,7 @@
     },
     "intro_welcome": {
         "message": "Privacy Badger автоматически учится блокировать скрытые трекеры. Уделите минуту вашего времени, чтобы увидеть как.",
-        "description": "Intro page welcome paragraph."
+        "description": "Intro page welcome paragraph"
     },
     "intro_beyond_ads": {
         "message": "Ловит скользкие трекеры",
@@ -499,7 +503,7 @@
         "description": "Part of the 'donate' section on the intro page."
     },
     "intro_donate1": {
-        "message": "Когда вы используете Privacy Badger, вы присоединяетесь к <a href='https://www.eff.org/' target='_blank'>Electronic Frontier Foundation</a> и миллионам других пользователей в борьбе за приватность. Мы — некоммерческая организация, борющаяся за ваши права в интернете. Спасибо, что присоединились к нам!",
+        "message": "Когда вы используете Privacy Badger, вы присоединяетесь к <a href='https://www.eff.org/' target='_blank'>Electronic Frontier Foundation</a> и миллионам других пользователей в борьбе за приватность. Мы — некоммерческая организация, защищающая ваши права в интернете. Спасибо, что присоединились к нам!",
         "description": "Part of the 'donate' section on the intro page."
     },
     "intro_donate_subheading": {
@@ -567,6 +571,10 @@
     "options_general_settings": {
         "message": "Общие настройки",
         "description": "This is an options page tab heading."
+    },
+    "options_safari_icon_style_checkbox": {
+        "message": "Использовать иконку стиля Safari на панели браузера",
+        "description": "Checkbox label in general settings on Safari"
     },
     "show_counter_checkbox": {
         "message": "Отображать счётчик трекеров",
@@ -744,9 +752,19 @@
             }
         }
     },
+    "options_domain_remove": {
+        "message": "Удалить $DOMAIN$",
+        "description": "Alt text for the remove domain icon in the list of tracking domains on the options page",
+        "placeholders": {
+            "domain": {
+                "content": "$1",
+                "example": "example.com"
+            }
+        }
+    },
     "options_remove_origin_confirm": {
         "message": "Вы уверены, что хотите удалить этот домен из Privacy Badger?",
-        "description": "Confirmation shown when you click to remove a domain from Privacy Badger's tracking domains list on the options page."
+        "description": "Confirmation shown when you click to remove a domain the list of tracking domains on the options page"
     },
     "data_settings": {
         "message": "Управление данными",
@@ -829,7 +847,7 @@
         "description": "Options page button, under the Manage Data tab"
     },
     "reset_data_confirm": {
-        "message": "Сброс доменов с трекерами:\n\n  • удалит все данные о трекерах, полученные Privacy Badger в процессе вашего пользования интернетом\n  • восстановит список доменов с трекерами до последней стандартной версии (для получения более подробной информации посетите www.eff.org/badger-pretraining)",
+        "message": "Сброс доменов с трекерами:\n\n  • удалит все данные о трекерах, полученные Privacy Badger в процессе вашего пользования интернетом\n  • восстановит список доменов с трекерами до последней стандартной версии (посетите www.eff.org/badger-pretraining, чтобы узнать больше)",
         "description": "Pop-up triggered when the reset_data button is clicked"
     },
     "remove_all_data": {
@@ -856,22 +874,6 @@
         "message": "Узнайте, как Privacy Badger защищает вашу приватность",
         "description": "Part of a reminder to visit the intro page. Shown in popup until the user clicks on the reminder link or browses through the intro page."
     },
-    "learning_prompt_text1": {
-        "message": "Privacy Badger по умолчанию больше не будет обучаться по мере вашего пользования интернетом.",
-        "description": "First part of a prompt to visit the blog."
-    },
-    "learning_prompt_text2": {
-        "message": "Щёлкните ниже, чтобы узнать больше.",
-        "description": "Second part of a prompt to visit the blog."
-    },
-    "learning_prompt_button": {
-        "message": "Узнайте, как Privacy Badger развивается",
-        "description": "Button text, part of a prompt to visit the blog."
-    },
-    "deprecated_setting": {
-        "message": "Следующая настройка была устаревшей и будет удалена в одном из будущих обновлений Privacy Badger:",
-        "description": "Followed by the label of the deprecated setting (for example: 'Prevent WebRTC...')"
-    },
     "learn_more_link": {
         "message": "Посетите $LINK$, чтобы узнать больше.",
         "description": "Reusable 'learn more link' message",
@@ -882,9 +884,9 @@
             }
         }
     },
-    "acknowledgement_action": {
-        "message": "Понятно",
-        "description": "Acknowledgement button text"
+    "learn_more": {
+        "message": "Подробнее",
+        "description": "Reusable 'learn more' message used as alt text for help icons, etc."
     },
     "social_tooltip_pb_has_replaced": {
         "message": "Privacy Badger заменил кнопку $BUTTON$",

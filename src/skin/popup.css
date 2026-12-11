@@ -74,7 +74,7 @@ button {
     height: 40px;
     overflow: hidden;
     line-height: normal;
-    position: relative; /* so that we can abs position child els (removeDomain) */
+    position: relative; /* so that we can abs position child els (.remove-domain) */
 }
 .clicker:not(#not-yet-blocked-header):not(#non-trackers-header) {
     direction: ltr;
@@ -137,16 +137,17 @@ button {
     background: url('/icons/badger-pin.png') no-repeat;
 }
 
-a.removeDomain {
+button.remove-domain {
     display: none;
+    background: none;
+    border: 0;
+    cursor: pointer;
     margin-right: 15px;
-    width: 10px;
-    text-decoration: none;
     position: absolute;
     right: 0;
     top: 6px;
 }
-a.removeDomain:hover {
+button.remove-domain:hover {
     color: red !important;
 }
 
@@ -266,39 +267,43 @@ button.cta-button:focus-visible, a.cta-button:focus-visible {
     overflow-wrap: anywhere;
 }
 
-#instruction-outer {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 99;
-  background-color: #000;
-  opacity: 0.1;
-  width: 100%;
-  height: 100%;
-}
 #instruction {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 100;
-  background-color: #fff;
-  color: #333;
-  text-align: start;
-  margin: 8px;
-  padding: 15px;
-  font-size: 15px;
-  box-shadow:
-  0 2.8px 2.2px rgba(0, 0, 0, 0.034),
-  0 6.7px 5.3px rgba(0, 0, 0, 0.048),
-  0 12.5px 10px rgba(0, 0, 0, 0.06),
-  0 22.3px 17.9px rgba(0, 0, 0, 0.072),
-  0 41.8px 33.4px rgba(0, 0, 0, 0.086),
-  0 100px 80px rgba(0, 0, 0, 0.12);
-  border-radius: 4px;
-  width: calc(100% - 46px);
+    --transition-duration: 400ms;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    background-color: #fff;
+    color: #333;
+    text-align: start;
+    margin: 8px;
+    padding: 15px;
+    font-size: 15px;
+    box-shadow:
+    0 2.8px 2.2px rgba(0, 0, 0, 0.034),
+    0 6.7px 5.3px rgba(0, 0, 0, 0.048),
+    0 12.5px 10px rgba(0, 0, 0, 0.06),
+    0 22.3px 17.9px rgba(0, 0, 0, 0.072),
+    0 41.8px 33.4px rgba(0, 0, 0, 0.086),
+    0 100px 80px rgba(0, 0, 0, 0.12);
+    border: none;
+    border-radius: 4px;
+    width: calc(100% - 46px);
+    transition: opacity var(--transition-duration);
 }
+
+#instruction::backdrop {
+    background: rgba(0, 0, 0, 0.1);
+    transition: opacity var(--transition-duration);
+}
+
+#instruction.closing {
+    opacity: 0;
+}
+#instruction.closing::backdrop {
+    opacity: 0;
+}
+
 .instruction-logo {
     align-self: center;
     flex-shrink: 0;
@@ -307,7 +312,7 @@ button.cta-button:focus-visible, a.cta-button:focus-visible {
 #instruction .flex-wrapper > div {
     padding-inline-end: 5px;
 }
-#intro-reminder-btn, #error-message, #learning-prompt-btn {
+#intro-reminder-btn, #error-message {
     margin-top: 1em;
 }
 #error-message {
@@ -315,6 +320,9 @@ button.cta-button:focus-visible, a.cta-button:focus-visible {
 }
 #fittslaw {
     float: right;
+    background: none;
+    border: 0;
+    cursor: pointer;
 }
 #pbInstructions, #special-browser-page, #disabled-site-message, .toggle-header-title, #first-run-page {
     font-size: 16px;
@@ -466,20 +474,20 @@ div#popup-content.hidden {
 #report-terms {
     margin: 10px 0 !important;
 }
-a.overlay-close {
+button.overlay-close {
   float: right;
   background: none;
   border: 0;
   font-size: 1.4em;
   color: #ccc;
-  text-decoration: none;
   margin-inline-start: 10px;
+  cursor: pointer;
 }
-a.overlay-close:before {
+button.overlay-close:before {
   content: '\2716';
   margin: 4px;
 }
-a.overlay-close:hover {
+button.overlay-close:hover {
     color: #f06a0a;
 }
 #share-output {
@@ -518,6 +526,11 @@ a.overlay-close:hover {
     background: #555;
     border: none;
     border-radius: 7px;
+}
+/* popup only (not options page) */
+body#main .tooltipster-sidetip .tooltipster-box {
+    max-width: 300px;
+    overflow-wrap: break-word;
 }
 .tooltipster-sidetip .tooltipster-arrow-border {
     border: none;
@@ -623,10 +636,6 @@ a.overlay-close:hover {
 #cta-icon.ui-icon-star, #cta-icon.ui-icon-mail-closed {
    margin-bottom: 2px;
    font-size: 18px;
-   color: #F6C324 !important;
-}
-#cta-icon.ui-icon-cart {
-   color: #ec9329 !important;
 }
 
 @media screen and (max-width: 400px){
@@ -701,8 +710,9 @@ a.overlay-close:hover {
     #instruction {
         box-shadow: none;
     }
-    #instruction-outer {
-        opacity: 0.6;
+
+    #instruction::backdrop {
+        background: rgba(0, 0, 0, 0.6);
     }
 
     button,

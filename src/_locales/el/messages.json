@@ -4,8 +4,8 @@
         "description": "The name of this extension."
     },
     "description": {
-        "message": "Αποκλείει αυτόματα κρυφούς ιχνηλάτες. Δημιουργήθηκε από το μη κερδοσκοπικό ίδρυμα EFF και εμποδίζει εταιρείες να σας κατασκοπεύουν.",
-        "description": "Extension description used by browsers and extension store websites. LIMITED TO 132 CHARACTERS. See also 'intro_welcome', 'share_base_message' and 'intro_learns_paragraph' messages."
+        "message": "Stop companies from spying on you online. Made by member-supported digital rights nonprofit EFF.",
+        "description": "Extension description used by browsers and extension store websites. LIMITED TO 132 CHARACTERS."
     },
     "canvas_fingerprinting": {
         "message": "canvas fingerprinting",
@@ -263,9 +263,13 @@
         "message": "Πείτε το στους φίλους σας",
         "description": "Title of the Share overlay in the popup; also subheader above social sharing buttons on the intro page"
     },
+    "share_base_message": {
+        "message": "Privacy Badger (privacybadger.org) is a free browser extension made by the leading digital rights nonprofit EFF to stop companies from spying on you online.",
+        "description": "The base message that is always included in the share message"
+    },
     "share_tracker_header": {
         "message": "Το Privacy Badger απέκλεισε $COUNT$ πιθανούς ιχνηλάτες στο $DOMAIN$:",
-        "description": "Header above the list of tracking domains in the share message.",
+        "description": "Header above the list of tracking domains in the share message",
         "placeholders": {
             "count": {
                 "content": "$1",
@@ -276,10 +280,6 @@
                 "example": "example.com"
             }
         }
-    },
-    "share_base_message": {
-        "message": "Το Privacy Badger (privacybadger.org) είναι μια επέκταση η οποία μαθαίνει αυτόματα να αποκλείει κρυφούς ιχνηλάτες. Δημιουργήθηκε από το Electronic Frontier Foundation, ένα μη κερδοσκοπικό ίδρυμα που υπερασπίζεται τα δικαιώματά σας στο διαδίκτυο.",
-        "description": "The base message that is always included in the share message."
     },
     "copy_button_initial": {
         "message": "Αντιγραφή στο πρόχειρο",
@@ -323,7 +323,7 @@
         }
     },
     "safari_popup_permissions_header": {
-        "message": "Additional permissions required to block trackers on all websites",
+        "message": "Για τον αποκλεισμό ιχνηλατών σε όλες τις ιστοσελίδες, απαιτείται η παραχώρηση επιπλέον δικαιωμάτων",
         "description": "Shown in the popup and intro page on Safari before being granted permissions to run on all websites"
     },
     "safari_popup_permissions_button": {
@@ -331,7 +331,7 @@
         "description": "This translation must match button text in Safari settings. Select the Extensions tab, then select Privacy Badger. This button is shown next to 'Edit Websites...' if Privacy Badger hasn't been granted permissions yet."
     },
     "safari_popup_permissions_instructions": {
-        "message": "Click the button below to open Safari settings, then click $START_BOLD_TAG$\"$ALWAYS_ALLOW$\"$END_BOLD_TAG$",
+        "message": "Κάντε κλικ στο παρακάτω κουμπί για να ανοίξετε τη σελίδα ρυθμίσεων του Safari, και στη συνέχεια κάντε κλικ στο κουμπί $START_BOLD_TAG$\"$ALWAYS_ALLOW$\"$END_BOLD_TAG$",
         "description": "Shown in the popup on Safari before being granted permissions for all websites",
         "placeholders": {
             "start_bold_tag": {
@@ -347,16 +347,20 @@
         }
     },
     "safari_popup_settings_button": {
-        "message": "Open Safari settings",
-        "description": "Shown in popup and intro page on Safari (as well as Privacy Badger's macOS app)"
+        "message": "Άνοιγμα ρυθμίσεων Safari",
+        "description": "Button shown in popup and intro page on Safari (as well as Privacy Badger's macOS app)"
     },
     "safari_popup_permissions_privacy_policy": {
-        "message": "Privacy Badger will never collect or share data about your browsing",
+        "message": "Το Privacy Badger ούτε συλλέγει ούτε κοινοποιεί δεδομένα σχετικά με την περιήγησή σας",
         "description": "Shown in the popup on Safari before being granted permissions for all websites"
     },
     "firstRun_title": {
         "message": "Ευχαριστούμε που εγκαταστήσατε το Privacy Badger!",
         "description": "Title of intro page"
+    },
+    "intro_logo_alt_text": {
+        "message": "Λογότυπο του EFF",
+        "description": "Alt text for EFF logo on the intro page"
     },
     "intro_eff_header": {
         "message": "Ένα εργαλείο προστασίας της ιδιωτικότητας από το $START_HTML$EFF$END_HTML$, έναν μη κερδοσκοπικό οργανισμό που βασίζεται στη στήριξη των μελών του",
@@ -405,11 +409,11 @@
         "description": "Intro page button to play the pinning instructions animation"
     },
     "safari_intro_settings_instructions": {
-        "message": "Click the button below to open Safari settings",
+        "message": "Κάντε κλικ στο παρακάτω κουμπί για να ανοίξετε τη σελίδα ρυθμίσεων του Safari",
         "description": "Intro page instruction on Safari before being granted permissions for all websites"
     },
     "safari_intro_permissions_instructions": {
-        "message": "Click $START_SPAN_TAG$\"$ALWAYS_ALLOW$\"$END_SPAN_TAG$",
+        "message": "Κάντε κλικ στο κουμπί $START_SPAN_TAG$\"$ALWAYS_ALLOW$\"$END_SPAN_TAG$",
         "description": "Instruction on intro page on Safari and macOS app that opens after installation",
         "placeholders": {
             "start_span_tag": {
@@ -460,7 +464,7 @@
     },
     "intro_welcome": {
         "message": "Το Privacy Badger μαθαίνει αυτόματα να αποκλείει κρυφούς ιχνηλάτες. Δείτε σύντομα πώς.",
-        "description": "Intro page welcome paragraph."
+        "description": "Intro page welcome paragraph"
     },
     "intro_beyond_ads": {
         "message": "Εντοπίζει τους πονηρούς ιχνηλάτες",
@@ -567,6 +571,10 @@
     "options_general_settings": {
         "message": "Γενικά",
         "description": "This is an options page tab heading."
+    },
+    "options_safari_icon_style_checkbox": {
+        "message": "Χρήση εικονιδίου γραμμής εργαλείων σε στυλ Safari",
+        "description": "Checkbox label in general settings on Safari"
     },
     "show_counter_checkbox": {
         "message": "Να εμφανίζεται ο αριθμός των ιχνηλατών",
@@ -744,9 +752,19 @@
             }
         }
     },
+    "options_domain_remove": {
+        "message": "Διαγραφή του domain $DOMAIN$",
+        "description": "Alt text for the remove domain icon in the list of tracking domains on the options page",
+        "placeholders": {
+            "domain": {
+                "content": "$1",
+                "example": "example.com"
+            }
+        }
+    },
     "options_remove_origin_confirm": {
         "message": "Είστε σίγουρος πως θέλετε να διαγράψατε αυτό το domain από το Privacy Badger;",
-        "description": "Confirmation shown when you click to remove a domain from Privacy Badger's tracking domains list on the options page."
+        "description": "Confirmation shown when you click to remove a domain the list of tracking domains on the options page"
     },
     "data_settings": {
         "message": "Διαχείριση δεδομένων",
@@ -856,22 +874,6 @@
         "message": "Μάθετε πώς το Privacy Badger προστατεύει το απόρρητό σας",
         "description": "Part of a reminder to visit the intro page. Shown in popup until the user clicks on the reminder link or browses through the intro page."
     },
-    "learning_prompt_text1": {
-        "message": "Το Privacy Badger δε θα μαθαίνει πλέον από το ιστορικό σας αυτόματα.",
-        "description": "First part of a prompt to visit the blog."
-    },
-    "learning_prompt_text2": {
-        "message": "Πατήστε παρακάτω για να μάθετε περισσότερα.",
-        "description": "Second part of a prompt to visit the blog."
-    },
-    "learning_prompt_button": {
-        "message": "Μάθετε πως το Privacy Badger αλλάζει",
-        "description": "Button text, part of a prompt to visit the blog."
-    },
-    "deprecated_setting": {
-        "message": "Η παρακάτω ρύθμιση θα διαγραφεί σε μια μελλοντική έκδοση του Privacy Badger:",
-        "description": "Followed by the label of the deprecated setting (for example: 'Prevent WebRTC...')"
-    },
     "learn_more_link": {
         "message": "Επισκεφτείτε την ιστοσελίδα $LINK$ για να μάθετε περισσότερα.",
         "description": "Reusable 'learn more link' message",
@@ -882,9 +884,9 @@
             }
         }
     },
-    "acknowledgement_action": {
-        "message": "Καταλαβαίνω",
-        "description": "Acknowledgement button text"
+    "learn_more": {
+        "message": "Μάθετε περισσότερα",
+        "description": "Reusable 'learn more' message used as alt text for help icons, etc."
     },
     "social_tooltip_pb_has_replaced": {
         "message": "Το Privacy Badger έχει αντικαταστήσει αυτό $BUTTON$ το κουμπί",
@@ -923,7 +925,7 @@
         "description": "Button in the placeholder shown in place of certain third-party (video, audio, commenting) widgets. Clicking this button will always allow the widget to load on this particular site."
     },
     "safari_app_instructions_intro": {
-        "message": "Privacy Badger automatically protects you from trackers. $START_SPAN_TAG$Open Safari settings$END_SPAN_TAG$ to turn it on:",
+        "message": "Το Privacy Badger σάς προστατεύει αυτόματα από ιχνηλάτες. $START_SPAN_TAG$Μεταβείτε στη σελίδα ρυθμίσεων του Safari$END_SPAN_TAG$ για να το ενεργοποιήσετε:",
         "description": "Instructions on macOS app for Safari that opens after installation",
         "placeholders": {
             "start_span_tag": {
@@ -935,7 +937,7 @@
         }
     },
     "safari_app_checkbox_instructions": {
-        "message": "$START_SPAN_TAG$Check the box$END_SPAN_TAG$ next to Privacy Badger",
+        "message": "$START_SPAN_TAG$Επιλέξτε το πλαίσιο$END_SPAN_TAG$ που βρίσκεται δίπλα από το εικονίδιο του Privacy Badger",
         "description": "Instructions on macOS app for Safari that opens after installation",
         "placeholders": {
             "start_span_tag": {
